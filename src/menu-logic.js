@@ -1,0 +1,60 @@
+// Pure menu logic: no DOM, no I/O. Everything here is unit-tested.
+
+const pesos = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+const FULL_SIZE_LETTERS = 6;
+
+export function formatMXN(amount) {
+  return '$' + pesos.format(amount);
+}
+
+export function priceOptions(item) {
+  if (Array.isArray(item.prices)) return item.prices.map(([label, amount]) => ({ label, amount }));
+  if (typeof item.price === 'number') return [{ label: '', amount: item.price }];
+  return [];
+}
+
+export function normalizeText(text) {
+  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+}
+
+function itemMatches(item, query) {
+  return normalizeText(`${item.name} ${item.desc ?? ''}`).includes(query);
+}
+
+export function filterSections(sections, rawQuery) {
+  const query = normalizeText(rawQuery);
+  if (!query) return sections;
+  return sections
+    .map(section => normalizeText(section.title).includes(query)
+      ? section
+      : { ...section, items: section.items.filter(item => itemMatches(item, query)) })
+    .filter(section => section.items.length > 0);
+}
+
+export function splitWord(word) {
+  const upper = word.toUpperCase();
+  const middle = Math.ceil(upper.length / 2);
+  return [upper.slice(0, middle), upper.slice(middle)];
+}
+
+export function wrapIndex(index, length) {
+  return ((index % length) + length) % length;
+}
+
+// Long words (CARAJILLO) must fit the same width as MATCHA, so shrink proportionally.
+export function wordFontScale(word) {
+  return Math.min(1, FULL_SIZE_LETTERS / word.length);
+}
+
+export function sectionSummary(section) {
+  const amounts = section.items.flatMap(item => priceOptions(item).map(o => o.amount));
+  return { count: section.items.length, minPrice: amounts.length ? Math.min(...amounts) : null };
+}
+
+const STAGGER_STEP = 0.04;
+const STAGGER_MAX = 0.4;
+
+// Long lists (20 paletas) must not take seconds to appear, so the delay is capped.
+export function staggerDelay(index) {
+  return Math.min(STAGGER_MAX, Math.round(index * STAGGER_STEP * 100) / 100);
+}

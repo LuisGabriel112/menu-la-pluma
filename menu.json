@@ -1,0 +1,1311 @@
+{
+  "brand": {
+    "name": "La Pluma",
+    "tagline": "Café · Cocina · Paletas"
+  },
+  "featured": [
+    {
+      "word": "Matcha",
+      "name": "Iced Matcha Latte",
+      "tag": "FRÍA",
+      "price": 87,
+      "desc": "Matcha con leche, servido frío",
+      "bg": "#E6EADA",
+      "accent": "#4F6B2A",
+      "on": "#F4F1E8",
+      "section": "matcha",
+      "img": "assets/matcha.webp"
+    },
+    {
+      "word": "Taro",
+      "name": "Iced Taro",
+      "tag": "FRÍA",
+      "price": 75,
+      "desc": "También en Coconut Taro Foam o Frappé Taro",
+      "bg": "#ECE6F0",
+      "accent": "#6B4E8A",
+      "on": "#F6F2FA",
+      "section": "taro",
+      "img": "assets/taro.webp"
+    },
+    {
+      "word": "Chai",
+      "name": "Chai Especias Frío",
+      "tag": "FRÍA · 16 OZ",
+      "price": 86,
+      "desc": "También caliente o frappé. Conviértelo en Dirty Chai por +$10",
+      "bg": "#F1E7DA",
+      "accent": "#9A5B2E",
+      "on": "#FBF4EC",
+      "section": "chai",
+      "img": "assets/chai.webp"
+    },
+    {
+      "word": "Horchata",
+      "name": "Horchata Coconut Iced Brew",
+      "tag": "FRÍA",
+      "price": 82,
+      "desc": "Cold brew con horchata y coco",
+      "bg": "#F4EEE2",
+      "accent": "#A0703F",
+      "on": "#FFF9F0",
+      "section": "frias",
+      "img": "assets/horchata.webp"
+    },
+    {
+      "word": "Carajillo",
+      "name": "Carajillo Shakeado",
+      "tag": "CON LICOR",
+      "price": 116,
+      "desc": "También caliente, en frappé o latte frappé",
+      "bg": "#EDE3D3",
+      "accent": "#2E2219",
+      "on": "#F2E6CF",
+      "section": "carajillo",
+      "img": "assets/carajillo.webp"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Bebidas",
+      "sections": [
+        {
+          "id": "calientes",
+          "title": "Calientes",
+          "items": [
+            {
+              "name": "Espresso",
+              "size": "2 oz",
+              "price": 39
+            },
+            {
+              "name": "Americano",
+              "size": "10 oz",
+              "price": 45
+            },
+            {
+              "name": "Flat White",
+              "size": "6 oz",
+              "price": 53
+            },
+            {
+              "name": "Capuccino",
+              "size": "8 oz",
+              "price": 58
+            },
+            {
+              "name": "Capuccino Moka",
+              "size": "10 oz",
+              "price": 65
+            },
+            {
+              "name": "Capuccino Vainilla",
+              "size": "10 oz",
+              "price": 65
+            },
+            {
+              "name": "Capuccino Vainilla Francesa",
+              "size": "10 oz",
+              "price": 75
+            },
+            {
+              "name": "Capuccino Nutella",
+              "size": "10 oz",
+              "price": 75
+            },
+            {
+              "name": "Capuccino Cajeta",
+              "size": "10 oz",
+              "price": 75
+            },
+            {
+              "name": "Capuccino Kahlúa",
+              "size": "10 oz",
+              "price": 85
+            },
+            {
+              "name": "Latte",
+              "size": "10 oz",
+              "price": 65
+            },
+            {
+              "name": "Chocolate Caliente",
+              "size": "10 oz",
+              "price": 70
+            }
+          ],
+          "img": "assets/calientes.webp"
+        },
+        {
+          "id": "frias",
+          "title": "Frías",
+          "items": [
+            {
+              "name": "American Iced Brew",
+              "price": 65
+            },
+            {
+              "name": "Coconut American Iced Brew",
+              "price": 75
+            },
+            {
+              "name": "Espresso de Verano",
+              "price": 73
+            },
+            {
+              "name": "Espresso Tonic",
+              "price": 75
+            },
+            {
+              "name": "Espresso Mojito",
+              "price": 79
+            },
+            {
+              "name": "Espresso Ginger Ale",
+              "price": 79
+            },
+            {
+              "name": "Latte Iced Brew",
+              "price": 75
+            },
+            {
+              "name": "Moka Iced Brew",
+              "price": 76
+            },
+            {
+              "name": "Nutella Iced Brew",
+              "price": 88
+            },
+            {
+              "name": "Caramel Iced Brew",
+              "price": 88
+            },
+            {
+              "name": "Horchata Coconut Iced Brew",
+              "price": 82
+            }
+          ],
+          "img": "assets/horchata.webp"
+        },
+        {
+          "id": "frappes",
+          "title": "Frappés & Frozen",
+          "items": [
+            {
+              "name": "Frappé Café",
+              "price": 87
+            },
+            {
+              "name": "Frappé Moka",
+              "price": 97
+            },
+            {
+              "name": "Frappé Horchata Coconut",
+              "price": 98
+            },
+            {
+              "name": "Frappé Oreo",
+              "price": 98
+            },
+            {
+              "name": "Frappé Cajeta",
+              "price": 99
+            },
+            {
+              "name": "Frappé Chocolate Blanco",
+              "price": 97
+            },
+            {
+              "name": "Frappé Mazapán",
+              "price": 98
+            },
+            {
+              "name": "Frappé Nutella",
+              "price": 104
+            },
+            {
+              "name": "Frappé Taro",
+              "price": 97
+            },
+            {
+              "name": "Frappé White Strawberry",
+              "price": 98
+            },
+            {
+              "name": "Frappé Chocolate",
+              "price": 97
+            },
+            {
+              "name": "Frozen de Fresa",
+              "price": 85
+            }
+          ],
+          "note": "Agrega Chamoy y Chile a tu frozen +$15",
+          "img": "assets/frappes.webp"
+        },
+        {
+          "id": "matcha",
+          "title": "Matcha",
+          "items": [
+            {
+              "name": "Matcha Latte Caliente",
+              "size": "10 oz",
+              "price": 80
+            },
+            {
+              "name": "Iced Matcha Latte",
+              "price": 87
+            },
+            {
+              "name": "Coconut Water Matcha Foam",
+              "price": 95
+            },
+            {
+              "name": "Coconut Water Matcha Latte",
+              "price": 87
+            },
+            {
+              "name": "Frappe Matcha",
+              "price": 95
+            },
+            {
+              "name": "Matcha Affogatto",
+              "price": 95
+            }
+          ],
+          "img": "assets/matcha.webp"
+        },
+        {
+          "id": "chai",
+          "title": "Chai",
+          "note": "Conviértelo en Dirty Chai +$10",
+          "items": [
+            {
+              "name": "Chai Especias",
+              "prices": [
+                [
+                  "Caliente 10oz",
+                  80
+                ],
+                [
+                  "Fría 16oz",
+                  86
+                ],
+                [
+                  "Frappé 16oz",
+                  97
+                ]
+              ]
+            },
+            {
+              "name": "Chai Vainilla",
+              "prices": [
+                [
+                  "Caliente 10oz",
+                  80
+                ],
+                [
+                  "Fría 16oz",
+                  86
+                ],
+                [
+                  "Frappé 16oz",
+                  97
+                ]
+              ]
+            },
+            {
+              "name": "Chai Manzana Canela",
+              "prices": [
+                [
+                  "Caliente 10oz",
+                  80
+                ],
+                [
+                  "Fría 16oz",
+                  86
+                ],
+                [
+                  "Frappé 16oz",
+                  97
+                ]
+              ]
+            },
+            {
+              "name": "Chai Sugar Free",
+              "prices": [
+                [
+                  "Caliente 10oz",
+                  85
+                ],
+                [
+                  "Fría 16oz",
+                  92
+                ],
+                [
+                  "Frappé 16oz",
+                  102
+                ]
+              ]
+            }
+          ],
+          "img": "assets/chai.webp"
+        },
+        {
+          "id": "taro",
+          "title": "Taro",
+          "note": "Extra mermelada $19 · Tapioca $19",
+          "items": [
+            {
+              "name": "Taro",
+              "size": "10 oz",
+              "price": 56
+            },
+            {
+              "name": "Iced Taro",
+              "price": 75
+            },
+            {
+              "name": "Coconut Taro Foam",
+              "price": 85
+            },
+            {
+              "name": "Frappé Taro",
+              "price": 97
+            }
+          ],
+          "img": "assets/taro.webp"
+        },
+        {
+          "id": "afogatto",
+          "title": "Affogatto",
+          "items": [
+            {
+              "name": "Espresso Affogatto",
+              "price": 75
+            },
+            {
+              "name": "Caramel Affogato",
+              "price": 95
+            }
+          ],
+          "img": "assets/afogatto.webp"
+        },
+        {
+          "id": "carajillo",
+          "title": "Carajillo",
+          "items": [
+            {
+              "name": "Carajillo Caliente",
+              "price": 105
+            },
+            {
+              "name": "Carajillo Shakeado",
+              "price": 116
+            },
+            {
+              "name": "Carajillo Frappé",
+              "price": 140
+            },
+            {
+              "name": "Carajillo Latte Frappé",
+              "price": 176
+            }
+          ],
+          "img": "assets/carajillo.webp"
+        },
+        {
+          "id": "te",
+          "title": "Té",
+          "items": [
+            {
+              "name": "Manzanilla",
+              "prices": [
+                [
+                  "Caliente 10oz",
+                  56
+                ],
+                [
+                  "Fría 16oz",
+                  65
+                ]
+              ]
+            },
+            {
+              "name": "Butterfly Pea Flower",
+              "prices": [
+                [
+                  "Caliente 10oz",
+                  56
+                ],
+                [
+                  "Fría 16oz",
+                  68
+                ]
+              ]
+            },
+            {
+              "name": "Toronjil",
+              "prices": [
+                [
+                  "Caliente 10oz",
+                  56
+                ],
+                [
+                  "Fría 16oz",
+                  68
+                ]
+              ]
+            },
+            {
+              "name": "Verde Jazmín",
+              "prices": [
+                [
+                  "Caliente 10oz",
+                  56
+                ],
+                [
+                  "Fría 16oz",
+                  68
+                ]
+              ]
+            },
+            {
+              "name": "Menta - Yerbabuena",
+              "prices": [
+                [
+                  "Caliente 10oz",
+                  56
+                ],
+                [
+                  "Fría 16oz",
+                  68
+                ]
+              ]
+            }
+          ],
+          "img": "assets/te.webp"
+        },
+        {
+          "id": "tisanas",
+          "title": "Tisanas",
+          "items": [
+            {
+              "name": "Limón Jengibre",
+              "prices": [
+                [
+                  "Caliente 10oz",
+                  65
+                ],
+                [
+                  "Fría 16oz",
+                  72
+                ],
+                [
+                  "Frappé 16oz",
+                  78
+                ]
+              ]
+            },
+            {
+              "name": "Limón Frambuesa c/ Stevia",
+              "prices": [
+                [
+                  "Caliente 10oz",
+                  65
+                ],
+                [
+                  "Fría 16oz",
+                  72
+                ],
+                [
+                  "Frappé 16oz",
+                  78
+                ]
+              ]
+            },
+            {
+              "name": "Jamaica Arándanos c/ Stevia",
+              "prices": [
+                [
+                  "Caliente 10oz",
+                  65
+                ],
+                [
+                  "Fría 16oz",
+                  72
+                ],
+                [
+                  "Frappé 16oz",
+                  78
+                ]
+              ]
+            }
+          ],
+          "img": "assets/tisanas.webp"
+        },
+        {
+          "id": "otros",
+          "title": "Otros",
+          "items": [
+            {
+              "name": "Refresco",
+              "desc": "Coca Cola, Coca Cola Zero, Mundet y Topochico",
+              "price": 42
+            },
+            {
+              "name": "Ginger Ale",
+              "price": 36
+            },
+            {
+              "name": "Agua Embotellada",
+              "price": 20
+            },
+            {
+              "name": "Jugo de Naranja",
+              "price": 48
+            },
+            {
+              "name": "Vaso de Leche",
+              "size": "10 oz",
+              "price": 50
+            },
+            {
+              "name": "Naranjada Natural",
+              "price": 50
+            },
+            {
+              "name": "Naranjada Mineral",
+              "price": 58
+            },
+            {
+              "name": "Limonada Natural",
+              "price": 50
+            },
+            {
+              "name": "Limonada Mineral",
+              "price": 58
+            },
+            {
+              "name": "Limonada de Fresa",
+              "price": 62
+            },
+            {
+              "name": "Limonada de Fresa Mineral",
+              "price": 70
+            }
+          ],
+          "img": "assets/otros.webp"
+        },
+        {
+          "id": "kilo",
+          "title": "Café por kilo",
+          "note": "Disfruta en casa el aroma y sabor de nuestro café recién tostado. En grano o molido.",
+          "items": [
+            {
+              "name": "Café artesanal",
+              "prices": [
+                [
+                  "1 kilo",
+                  420
+                ],
+                [
+                  "1/2 kilo",
+                  290
+                ],
+                [
+                  "1/4 kilo",
+                  190
+                ]
+              ]
+            }
+          ],
+          "img": "assets/kilo.webp"
+        }
+      ],
+      "tone": "#E6EADA"
+    },
+    {
+      "title": "Cocina",
+      "sections": [
+        {
+          "id": "picadas",
+          "title": "Picadas",
+          "note": "Salsas: tomate, ranchera, mole o verde",
+          "items": [
+            {
+              "name": "Picadas Sencillas",
+              "desc": "Orden de 3 picadas con salsa a elegir",
+              "price": 68
+            }
+          ],
+          "img": "assets/picadas.webp"
+        },
+        {
+          "id": "chilaquiles",
+          "title": "Chilaquiles",
+          "note": "Bowl de totopos (100 gr) bañados con salsa a elegir con crema, queso, aguacate y cebolla. Salsas: mole, verde, tomate o especial de guajillo",
+          "items": [
+            {
+              "name": "Chilaquiles con Pollo",
+              "price": 125
+            },
+            {
+              "name": "Chilaquiles con Huevo",
+              "price": 125
+            },
+            {
+              "name": "Chilaquiles con Cecina",
+              "price": 154
+            }
+          ],
+          "img": "assets/chilaquiles.webp"
+        },
+        {
+          "id": "huevos",
+          "title": "Huevos",
+          "note": "Tres huevos acompañados de frijoles bayos refritos y pan de ajo",
+          "items": [
+            {
+              "name": "Huevos Naturales",
+              "price": 99
+            },
+            {
+              "name": "Huevos con Jamón",
+              "price": 110
+            },
+            {
+              "name": "Huevos con Chorizo",
+              "price": 110
+            },
+            {
+              "name": "Huevos con Tocino",
+              "price": 125
+            },
+            {
+              "name": "Huevos a la Mexicana",
+              "price": 110
+            },
+            {
+              "name": "Huevos Motuleños",
+              "desc": "Dos huevos estrellados sobre tortilla de maíz, con frijoles refritos, salsa de jitomate y plátanos fritos",
+              "price": 135
+            },
+            {
+              "name": "Huevos con Chilorio",
+              "desc": "Tres huevos revueltos con chilorio, frijoles bayos refritos y tortilla de harina",
+              "price": 135
+            },
+            {
+              "name": "Huevos con Machaca a la Mexicana",
+              "desc": "Tres huevos revueltos con tomate, cebolla, chile y machaca, frijoles bayos refritos y tortilla de harina",
+              "price": 135
+            }
+          ],
+          "img": "assets/huevos.webp"
+        },
+        {
+          "id": "enmoladas",
+          "title": "Enmoladas",
+          "note": "5 tortillas de maíz rellenas de pollo, bañadas con mole xiquense, crema, queso fresco y cebolla",
+          "items": [
+            {
+              "name": "Enmoladas Naturales",
+              "price": 145
+            },
+            {
+              "name": "Enmoladas de la Casa",
+              "desc": "Acompañadas con chorizo y plátanos fritos",
+              "price": 160
+            }
+          ]
+        },
+        {
+          "id": "enchiladas",
+          "title": "Enchiladas",
+          "items": [
+            {
+              "name": "Enchiladas",
+              "desc": "5 tortillas de maíz rellenas de pollo, con crema, queso menonita chester y cebolla morada. Salsas: suizas (verde), tomate o especial de guajillo",
+              "price": 155
+            }
+          ],
+          "img": "assets/enchiladas.webp"
+        },
+        {
+          "id": "ensalada",
+          "title": "Ensalada",
+          "items": [
+            {
+              "name": "Ensalada",
+              "desc": "Cama de espinacas con miel, manzana, tomate, arándanos, crutones y pechuga de pollo al grill (100 gr)",
+              "price": 158
+            }
+          ],
+          "img": "assets/ensalada.webp"
+        },
+        {
+          "id": "fetuccine",
+          "title": "Fetuccine",
+          "items": [
+            {
+              "name": "Fetuccine",
+              "desc": "Pasta con mezcla de quesos añejados, sazonada con mantequilla y ajo",
+              "price": 160
+            },
+            {
+              "name": "Agrega pollo grill",
+              "price": 55
+            },
+            {
+              "name": "Agrega jamón serrano",
+              "price": 48
+            }
+          ],
+          "img": "assets/fetuccine.webp"
+        },
+        {
+          "id": "molletes",
+          "title": "Molletes",
+          "note": "Pan de ajo con mantequilla y frijoles bayos refritos, gratinados con queso chester menonita, con espinaca, pico de gallo, aceite de oliva y parmesano",
+          "items": [
+            {
+              "name": "Molletes Tradicionales",
+              "price": 105
+            },
+            {
+              "name": "Molletes con Tocino",
+              "price": 135
+            },
+            {
+              "name": "Molletes con Jamón de Pavo",
+              "price": 115
+            },
+            {
+              "name": "Molletes con Jamón Serrano",
+              "price": 135
+            },
+            {
+              "name": "Molletes con Chorizo Español",
+              "price": 125
+            }
+          ],
+          "img": "assets/molletes.webp"
+        },
+        {
+          "id": "chapatas",
+          "title": "Chapatas",
+          "note": "Chapata artesanal con ajo, salsa boloñesa, mantequilla, queso menonita chester gratinado, Philadelphia, espinaca, tomate, parmesano y aceite de oliva. Con chips de papas",
+          "items": [
+            {
+              "name": "Chapata de Atún",
+              "price": 130
+            },
+            {
+              "name": "Chapata de Peperonni",
+              "price": 125
+            },
+            {
+              "name": "Chapata de Jamón de Pavo",
+              "price": 115
+            },
+            {
+              "name": "Chapata de Jamón Serrano",
+              "price": 140
+            },
+            {
+              "name": "Chapata de Chilorio",
+              "desc": "Mantequilla, mayonesa, frijoles bayos refritos, queso menonita chester gratinado, aguacate, cebolla morada y chilorio. Con chips de papas",
+              "price": 145
+            }
+          ],
+          "img": "assets/chapatas.webp"
+        },
+        {
+          "id": "cuernitos",
+          "title": "Cuernitos",
+          "note": "Horneados con salsa boloñesa, jamón de pavo, Philadelphia, queso chester menonita, espinaca, tomate, parmesano y aceite de oliva. Con chips",
+          "items": [
+            {
+              "name": "Cuernito con Pepperonni",
+              "price": 125
+            },
+            {
+              "name": "Cuernito con Jamón de Pavo",
+              "price": 115
+            },
+            {
+              "name": "Cuernito con Jamón Serrano",
+              "price": 140
+            }
+          ],
+          "img": "assets/cuernitos.webp"
+        },
+        {
+          "id": "minipizza",
+          "title": "Mini Pizza",
+          "note": "Chapata artesanal con ajo, salsa boloñesa, mantequilla y queso menonita gratinado. Con chips de papas",
+          "items": [
+            {
+              "name": "Mini Pizza Champiñón",
+              "price": 58
+            },
+            {
+              "name": "Mini Pizza Peperonni",
+              "price": 58
+            }
+          ],
+          "img": "assets/minipizza.webp"
+        },
+        {
+          "id": "quesadillas",
+          "title": "Quesadillas",
+          "note": "Tortilla de harina con queso menonita gratinado, frijoles bayos y ensalada de espinaca y tomate",
+          "items": [
+            {
+              "name": "Quesadillas Sencillas",
+              "price": 95
+            },
+            {
+              "name": "Quesadillas con Jamón",
+              "price": 115
+            },
+            {
+              "name": "Quesadillas con Chilorio",
+              "price": 135
+            }
+          ],
+          "img": "assets/quesadillas.webp"
+        },
+        {
+          "id": "papas",
+          "title": "Chips | Papas",
+          "items": [
+            {
+              "name": "Papas Sencillas",
+              "price": 53
+            },
+            {
+              "name": "Papas Preparadas",
+              "desc": "Mix de salsas y chilito en polvo",
+              "price": 68
+            }
+          ],
+          "img": "assets/papas.webp"
+        },
+        {
+          "id": "sandwiches",
+          "title": "Sandwiches",
+          "items": [
+            {
+              "name": "Sandwich de la Casa",
+              "desc": "Pan brioche con jamón de pavo, queso menonita chester, tomate y espinaca, con chips",
+              "price": 120
+            },
+            {
+              "name": "Sandwich Maple",
+              "desc": "Pan brioche con jamón de pavo, huevo estrellado, queso amarillo y tocino, bañado en miel maple",
+              "price": 142
+            }
+          ],
+          "img": "assets/sandwiches.webp"
+        },
+        {
+          "id": "hotcakes",
+          "title": "Hot Cakes",
+          "note": "Suaves y clásicos, con un toque especial de la casa",
+          "items": [
+            {
+              "name": "Hot Cakes Tradicionales",
+              "desc": "Mantequilla y miel",
+              "price": 115
+            },
+            {
+              "name": "Explosión de Chocolate",
+              "desc": "Chocolate, chispas de chocolate, frutos rojos y Nutella",
+              "price": 160
+            }
+          ],
+          "img": "assets/hotcakes.webp"
+        },
+        {
+          "id": "panfrances",
+          "title": "Pan Francés",
+          "items": [
+            {
+              "name": "Pan Francés",
+              "desc": "Brioche artesanal relleno de crema de cacahuate y mermelada casera de frutos rojos",
+              "price": 150
+            }
+          ],
+          "img": "assets/panfrances.webp"
+        },
+        {
+          "id": "pandulce",
+          "title": "Conchas",
+          "items": [
+            {
+              "name": "Concha con Mantequilla",
+              "price": 58
+            },
+            {
+              "name": "Concha con Mermelada de Fresa",
+              "price": 68
+            },
+            {
+              "name": "Concha Philadelphia c/ Mermelada de Frutos Rojos",
+              "price": 78
+            },
+            {
+              "name": "Concha con Nutella",
+              "price": 78
+            },
+            {
+              "name": "Concha de Frijoles con Queso",
+              "price": 58
+            },
+            {
+              "name": "Concha de Jamón con Queso",
+              "price": 68
+            },
+            {
+              "name": "Concha de Chorizo con Queso",
+              "price": 78
+            }
+          ],
+          "img": "assets/pandulce.webp"
+        },
+        {
+          "id": "extras",
+          "title": "Extras",
+          "items": [
+            {
+              "name": "Pollo Deshebrado",
+              "size": "50 gr",
+              "price": 35
+            },
+            {
+              "name": "Jamón de Pavo",
+              "size": "50 gr",
+              "price": 25
+            },
+            {
+              "name": "Jamón Serrano",
+              "size": "30 gr",
+              "price": 48
+            },
+            {
+              "name": "Huevo",
+              "size": "2 pz",
+              "price": 19
+            },
+            {
+              "name": "Peperonni",
+              "size": "20 gr",
+              "price": 35
+            },
+            {
+              "name": "Chorizo",
+              "size": "20 gr",
+              "price": 35
+            },
+            {
+              "name": "Nutella",
+              "size": "30 gr",
+              "price": 27
+            },
+            {
+              "name": "Mermelada",
+              "size": "30 gr",
+              "price": 19
+            },
+            {
+              "name": "Philadelphia",
+              "size": "10 gr",
+              "price": 25
+            }
+          ]
+        }
+      ],
+      "tone": "#F1E4D3"
+    },
+    {
+      "title": "Postres",
+      "sections": [
+        {
+          "id": "postres",
+          "title": "Postres",
+          "items": [
+            {
+              "name": "Galleta NY Red Velvet",
+              "price": 68
+            },
+            {
+              "name": "Galleta NY Chocolate con Nutella",
+              "price": 68
+            },
+            {
+              "name": "Galleta NY Chocolate Blanco con Nuez de Macadamia",
+              "price": 68
+            },
+            {
+              "name": "Flan de Coco",
+              "price": 75
+            },
+            {
+              "name": "Brownie Fudge Sencillo",
+              "price": 75
+            },
+            {
+              "name": "Salted Caramel Brownie",
+              "price": 115
+            },
+            {
+              "name": "Torta de Elote",
+              "price": 75
+            },
+            {
+              "name": "Panqué de Moras",
+              "price": 62
+            },
+            {
+              "name": "Panqué de Plátano",
+              "price": 62
+            },
+            {
+              "name": "Cheesecake Frutos Rojos",
+              "price": 125
+            },
+            {
+              "name": "Cheesecake Choco Nutella",
+              "price": 135
+            },
+            {
+              "name": "Tartaleta Chocolate Oscuro con Frutos Silvestres",
+              "price": 75
+            },
+            {
+              "name": "Tartaleta Chocolate Blanco con Uvas",
+              "price": 75
+            }
+          ],
+          "img": "assets/postres.webp"
+        },
+        {
+          "id": "paletas-agua",
+          "title": "Paletas de Agua",
+          "items": [
+            {
+              "name": "Limón Natural",
+              "price": 30
+            },
+            {
+              "name": "Piña Natural",
+              "price": 30
+            },
+            {
+              "name": "Picafresa",
+              "price": 40
+            },
+            {
+              "name": "Mango con Chile",
+              "price": 40
+            },
+            {
+              "name": "Tamarindo Mezcal",
+              "price": 45
+            }
+          ],
+          "img": "assets/paletas-agua.webp"
+        },
+        {
+          "id": "paletas-leche",
+          "title": "Paletas de Leche",
+          "note": "Todas a $40, excepto Baileys",
+          "items": [
+            {
+              "name": "Arroz con Leche",
+              "price": 40
+            },
+            {
+              "name": "Bombón",
+              "price": 40
+            },
+            {
+              "name": "Mazapán",
+              "price": 40
+            },
+            {
+              "name": "Pay de Limón",
+              "price": 40
+            },
+            {
+              "name": "Piña Colada",
+              "price": 40
+            },
+            {
+              "name": "Cajeta",
+              "price": 40
+            },
+            {
+              "name": "Nutella",
+              "price": 40
+            },
+            {
+              "name": "Oreo",
+              "price": 40
+            },
+            {
+              "name": "Café",
+              "price": 40
+            },
+            {
+              "name": "Rompope",
+              "price": 40
+            },
+            {
+              "name": "Maracuyá",
+              "price": 40
+            },
+            {
+              "name": "Guanábana",
+              "price": 40
+            },
+            {
+              "name": "Coco",
+              "price": 40
+            },
+            {
+              "name": "Mango",
+              "price": 40
+            },
+            {
+              "name": "Mamey",
+              "price": 40
+            },
+            {
+              "name": "Fresa",
+              "price": 40
+            },
+            {
+              "name": "Vainilla",
+              "price": 40
+            },
+            {
+              "name": "Chocolate",
+              "price": 40
+            },
+            {
+              "name": "Cacahuate",
+              "price": 40
+            },
+            {
+              "name": "Baileys",
+              "price": 55
+            }
+          ],
+          "img": "assets/paletas-leche.webp"
+        },
+        {
+          "id": "paletas-stevia",
+          "title": "Paletas de Leche c/ Stevia",
+          "items": [
+            {
+              "name": "Limón Stevia",
+              "price": 45
+            },
+            {
+              "name": "Coco Stevia",
+              "price": 45
+            },
+            {
+              "name": "Mamey Stevia",
+              "price": 45
+            },
+            {
+              "name": "Maracuyá Stevia",
+              "price": 45
+            },
+            {
+              "name": "Guanábana Stevia",
+              "price": 45
+            }
+          ],
+          "img": "assets/paletas-stevia.webp"
+        },
+        {
+          "id": "paletas-deslactosada",
+          "title": "Paletas Deslactosadas",
+          "items": [
+            {
+              "name": "Coco Deslactosada",
+              "price": 40
+            },
+            {
+              "name": "Cacahuate Deslactosada",
+              "price": 40
+            }
+          ],
+          "img": "assets/paletas-deslactosada.webp"
+        },
+        {
+          "id": "temporada",
+          "title": "Paleta de Temporada",
+          "note": "Un sabor distinto cada mes",
+          "items": [
+            {
+              "name": "Enero",
+              "desc": "Rosca de Reyes"
+            },
+            {
+              "name": "Febrero",
+              "desc": "Brownie"
+            },
+            {
+              "name": "Marzo",
+              "desc": "Chai"
+            },
+            {
+              "name": "Abril",
+              "desc": "Limón Panditas"
+            },
+            {
+              "name": "Mayo",
+              "desc": "Torta de Elote"
+            },
+            {
+              "name": "Junio",
+              "desc": "Carajillo"
+            },
+            {
+              "name": "Julio",
+              "desc": "Taro"
+            },
+            {
+              "name": "Agosto",
+              "desc": "Conejito Turín"
+            },
+            {
+              "name": "Septiembre",
+              "desc": "Torito de Cacahuate"
+            },
+            {
+              "name": "Octubre",
+              "desc": "Pan de Muerto"
+            },
+            {
+              "name": "Noviembre",
+              "desc": "Palomitas Acarameladas"
+            },
+            {
+              "name": "Diciembre",
+              "desc": "Besitos de Nuez"
+            }
+          ],
+          "img": "assets/temporada.webp"
+        }
+      ],
+      "tone": "#F3E3E6"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+_source/
+tests/
+features/
+.claude/
+.mcp.json
+serve.mjs

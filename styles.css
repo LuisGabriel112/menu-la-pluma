@@ -1,0 +1,127 @@
+:root{--bg:#E6EADA;--ink:#1F1D18;--paper:#FBF8F2;--line:rgba(31,29,24,.14);--accent:#4F6B2A;--on-accent:#F4F1E8;--muted:rgba(31,29,24,.6);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* header */
+.top{position:absolute;inset:0 0 auto;display:flex;justify-content:center;padding:20px clamp(18px,3vw,40px);border-bottom:1px solid var(--line);z-index:5}
+.brand{font-family:"League Gothic";font-size:34px;letter-spacing:.18em;text-transform:uppercase;line-height:1}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--bg);transition:background-color .7s var(--ease)}
+.stage{position:absolute;inset:0;display:grid;place-items:center;touch-action:pan-y;user-select:none}
+.word{--scale:1;display:flex;align-items:center;justify-content:center;gap:min(17vw,30svh);font-family:"League Gothic";text-transform:uppercase;font-size:calc(min(27vw,58svh) * var(--scale));line-height:.8;letter-spacing:.01em;margin-top:-6svh;white-space:nowrap}
+.half{display:flex}
+.half span{display:inline-block;transition:transform .8s var(--ease),opacity .6s var(--ease),filter .6s var(--ease)}
+.word.out .half span{opacity:0;filter:blur(10px)}
+.word.out.next .half span{transform:translateX(-.35em)}
+.word.out.prev .half span{transform:translateX(.35em)}
+.glass{position:absolute;left:50%;top:50%;height:min(62svh,110vw);aspect-ratio:2/3;translate:-50% -56%;filter:drop-shadow(0 30px 40px rgba(31,29,24,.2));transition:transform .8s var(--ease),opacity .5s var(--ease);pointer-events:none}
+.glass svg,.glass img{width:100%;height:100%;object-fit:contain}
+.glass.out.next{transform:translateX(-30vw) rotate(-6deg);opacity:0}
+.glass.out.prev{transform:translateX(30vw) rotate(6deg);opacity:0}
+.glass.in.next{transform:translateX(30vw) rotate(6deg);opacity:0;transition:none}
+.glass.in.prev{transform:translateX(-30vw) rotate(-6deg);opacity:0;transition:none}
+.arrow{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;z-index:4;transition:background .25s,border-color .25s}
+.arrow:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.arrow.l{left:clamp(14px,3vw,40px)}.arrow.r{right:clamp(14px,3vw,40px)}
+.info{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(18px,3vw,40px) 16px;z-index:4}
+.row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.name{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0;font-family:"League Gothic";font-weight:400;font-size:clamp(38px,4.4vw,60px);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.tag{font-family:Figtree;font-size:13px;font-weight:600;letter-spacing:.02em;border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.desc{margin:8px 0 0;color:var(--muted);font-size:17px;line-height:1.45;max-width:44ch}
+.buy{display:flex;align-items:center;gap:22px}
+.price{font-size:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.cta{border:0;border-radius:99px;background:var(--accent);color:var(--on-accent);padding:16px 28px;font-weight:700;font-size:17px;white-space:nowrap;transition:background-color .7s var(--ease),transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.tabs{display:flex;gap:24px;padding-top:12px;overflow-x:auto;scrollbar-width:none}
+.tab{background:none;border:0;padding:6px 0;display:flex;align-items:center;gap:9px;font-size:16px;color:var(--muted);white-space:nowrap}
+.tab i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.4}
+.tab[aria-current=true]{color:var(--ink);font-weight:600}
+.tab[aria-current=true] i{opacity:1;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+
+/* catalog: category cards, not an endless list */
+.catalog{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 60px}
+.menu-title{font-family:"League Gothic";font-weight:400;font-size:clamp(72px,14vw,140px);line-height:.85;text-transform:uppercase;margin:56px 0 8px}
+.bar{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 0;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.groups{position:relative;display:flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px}
+.groups button{position:relative;z-index:1;border:0;background:none;padding:10px 20px;font-size:16px;font-weight:600;color:var(--muted);border-radius:99px;transition:color .3s}
+.groups button[aria-selected=true]{color:var(--paper)}
+.groups .indicator{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:99px;background:var(--ink)}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:99px;padding:0 18px;background:#fff;color:var(--muted)}
+.search:focus-within{border-color:var(--accent)}
+.search input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:17px;padding:12px 0;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding-top:22px}
+.card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:4/5;padding:16px;border:0;border-radius:22px;background:var(--tone);text-align:left;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 34px -18px rgba(31,29,24,.35)}
+.card:active{transform:scale(.98)}
+.art{position:absolute;inset:0 0 64px;display:grid;place-items:center}
+.art img{position:absolute;top:4%;left:50%;height:96%;max-width:100%;object-fit:contain;translate:-50% 0;mix-blend-mode:multiply;transition:transform .5s var(--ease)}
+.card:hover .art img{transform:scale(1.06) rotate(-2deg)}
+.initial{font-family:"League Gothic";font-size:clamp(120px,22vw,190px);line-height:.8;color:rgba(31,29,24,.12);text-transform:uppercase}
+.card-text b{display:block;font-family:"League Gothic";font-weight:400;font-size:30px;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.card-text small{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.results{padding-top:10px}
+.result h3{font-family:"League Gothic";font-weight:400;font-size:32px;letter-spacing:.05em;text-transform:uppercase;margin:26px 0 0}
+.result ul,.sheet ul{list-style:none;margin:0;padding:0}
+.note{margin:6px 0;color:var(--muted);font-size:16px;line-height:1.45}
+
+/* category sheet */
+.sheet{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:transparent;overflow:hidden}
+.sheet::backdrop{background:transparent}
+.sheet .backdrop{position:absolute;inset:0;background:rgba(31,29,24,.45);backdrop-filter:blur(6px)}
+.sheet .panel{position:absolute;left:50%;bottom:0;translate:-50% 0;width:min(720px,100%);max-height:92svh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-radius:26px 26px 0 0;padding:0 clamp(18px,4vw,34px) 40px}
+.sheet-close{position:sticky;top:14px;display:grid;z-index:2;width:40px;height:40px;margin:14px 0 -54px auto;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center}
+.sheet-hero{display:flex;align-items:flex-end;gap:16px;min-height:120px;margin:0 calc(-1 * clamp(18px,4vw,34px)) 8px;padding:24px clamp(18px,4vw,34px) 18px;background:var(--tone)}
+.sheet-hero img{height:150px;mix-blend-mode:multiply}
+.sheet-hero h3{font-family:"League Gothic";font-weight:400;font-size:clamp(48px,10vw,72px);line-height:.9;text-transform:uppercase;margin:0}
+.item{padding:14px 0;border-bottom:1px dashed var(--line)}
+.item-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.item h4{margin:0;font-size:18px;font-weight:600;line-height:1.3}
+.size{font-size:14px;font-weight:500;color:var(--muted);margin-left:4px}
+.item-desc{margin:4px 0 0;color:var(--muted);font-size:16px;line-height:1.45;max-width:56ch}
+.prices{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex:none;max-width:60%}
+.amount{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;flex-direction:column;align-items:flex-end;border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.chip small{font-size:12px;font-weight:500;color:var(--muted)}
+.empty{padding:48px 0;text-align:center;color:var(--muted);font-size:18px}
+.foot{margin-top:48px;color:var(--muted);font-size:15px;text-align:center}
+
+@media (max-width:760px){
+  /* The stage takes only the band between header and info, so word and glass center in it
+     whatever the info block's height. The gap equals the glass's visible width (~36% of its
+     height in these 2:3 photos) so the glass never hides letters. */
+  .hero{display:flex;flex-direction:column;min-height:0}
+  .stage{position:relative;inset:auto;flex:1;margin-top:69px;container-type:size}
+  .info{position:relative}
+  .hero{--glass-h:min(86cqh,98cqw)}
+  .glass{height:var(--glass-h);translate:-50% -50%}
+  .word{--gap:calc(var(--glass-h) * .4);gap:var(--gap);margin-top:0;
+    font-size:calc((100cqw - 32px - var(--gap)) / 2 / (var(--half, 3) * .47))}
+  .hero .disclaimer{top:76px}
+  .arrow{display:none}
+  .row{flex-direction:column;align-items:stretch;gap:12px}
+  .buy{justify-content:space-between}
+  .brand{font-size:28px}
+  .desc{font-size:16px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:12px;border-radius:18px}
+  .card-text b{font-size:24px}
+  .groups{width:100%}
+  .groups button{flex:1;padding:10px 0}
+  .item-head{flex-direction:column;gap:6px}
+  .prices{justify-content:flex-start;max-width:none}
+  .chip{align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* AI photos ship with a white background: multiply drops the white onto the themed hero.
+   The parent filter would isolate the blend, so it is removed for photos. */
+.glass:has(img){filter:none}
+.glass img{mix-blend-mode:multiply}
+.disclaimer{position:absolute;right:clamp(18px,3vw,40px);top:84px;z-index:4;font-size:12px;color:var(--muted)}
