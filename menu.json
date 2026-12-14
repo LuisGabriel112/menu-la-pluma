@@ -134,7 +134,7 @@
               "price": 70
             }
           ],
-          "img": "assets/calientes.webp"
+          "img": "assets/cut/calientes.webp"
         },
         {
           "id": "frias",
@@ -189,6 +189,7 @@
         },
         {
           "id": "frappes",
+          "word": "Frappé",
           "title": "Frappés & Frozen",
           "items": [
             {
@@ -241,7 +242,7 @@
             }
           ],
           "note": "Agrega Chamoy y Chile a tu frozen +$15",
-          "img": "assets/frappes.webp"
+          "img": "assets/cut/frappes.webp"
         },
         {
           "id": "matcha",
@@ -389,7 +390,7 @@
               "price": 95
             }
           ],
-          "img": "assets/afogatto.webp"
+          "img": "assets/cut/afogatto.webp"
         },
         {
           "id": "carajillo",
@@ -484,7 +485,7 @@
               ]
             }
           ],
-          "img": "assets/te.webp"
+          "img": "assets/cut/te.webp"
         },
         {
           "id": "tisanas",
@@ -542,7 +543,7 @@
               ]
             }
           ],
-          "img": "assets/tisanas.webp"
+          "img": "assets/cut/tisanas.webp"
         },
         {
           "id": "otros",
@@ -595,10 +596,11 @@
               "price": 70
             }
           ],
-          "img": "assets/otros.webp"
+          "img": "assets/cut/otros.webp"
         },
         {
           "id": "kilo",
+          "word": "Kilo",
           "title": "Café por kilo",
           "note": "Disfruta en casa el aroma y sabor de nuestro café recién tostado. En grano o molido.",
           "items": [
@@ -620,7 +622,7 @@
               ]
             }
           ],
-          "img": "assets/kilo.webp"
+          "img": "assets/cut/kilo.webp"
         }
       ],
       "tone": "#E6EADA"
@@ -639,7 +641,7 @@
               "price": 68
             }
           ],
-          "img": "assets/picadas.webp"
+          "img": "assets/cut/picadas.webp"
         },
         {
           "id": "chilaquiles",
@@ -659,7 +661,7 @@
               "price": 154
             }
           ],
-          "img": "assets/chilaquiles.webp"
+          "img": "assets/cut/chilaquiles.webp"
         },
         {
           "id": "huevos",
@@ -702,7 +704,7 @@
               "price": 135
             }
           ],
-          "img": "assets/huevos.webp"
+          "img": "assets/cut/huevos.webp"
         },
         {
           "id": "enmoladas",
@@ -730,7 +732,7 @@
               "price": 155
             }
           ],
-          "img": "assets/enchiladas.webp"
+          "img": "assets/cut/enchiladas.webp"
         },
         {
           "id": "ensalada",
@@ -742,7 +744,7 @@
               "price": 158
             }
           ],
-          "img": "assets/ensalada.webp"
+          "img": "assets/cut/ensalada.webp"
         },
         {
           "id": "fetuccine",
@@ -762,7 +764,7 @@
               "price": 48
             }
           ],
-          "img": "assets/fetuccine.webp"
+          "img": "assets/cut/fetuccine.webp"
         },
         {
           "id": "molletes",
@@ -790,7 +792,7 @@
               "price": 125
             }
           ],
-          "img": "assets/molletes.webp"
+          "img": "assets/cut/molletes.webp"
         },
         {
           "id": "chapatas",
@@ -819,7 +821,7 @@
               "price": 145
             }
           ],
-          "img": "assets/chapatas.webp"
+          "img": "assets/cut/chapatas.webp"
         },
         {
           "id": "cuernitos",
@@ -839,7 +841,7 @@
               "price": 140
             }
           ],
-          "img": "assets/cuernitos.webp"
+          "img": "assets/cut/cuernitos.webp"
         },
         {
           "id": "minipizza",
@@ -855,7 +857,7 @@
               "price": 58
             }
           ],
-          "img": "assets/minipizza.webp"
+          "img": "assets/cut/minipizza.webp"
         },
         {
           "id": "quesadillas",
@@ -875,10 +877,11 @@
               "price": 135
             }
           ],
-          "img": "assets/quesadillas.webp"
+          "img": "assets/cut/quesadillas.webp"
         },
         {
           "id": "papas",
+          "word": "Papas",
           "title": "Chips | Papas",
           "items": [
             {
@@ -891,7 +894,7 @@
               "price": 68
             }
           ],
-          "img": "assets/papas.webp"
+          "img": "assets/cut/papas.webp"
         },
         {
           "id": "sandwiches",
@@ -908,7 +911,7 @@
               "price": 142
             }
           ],
-          "img": "assets/sandwiches.webp"
+          "img": "assets/cut/sandwiches.webp"
         },
         {
           "id": "hotcakes",
@@ -926,7 +929,7 @@
               "price": 160
             }
           ],
-          "img": "assets/hotcakes.webp"
+          "img": "assets/cut/hotcakes.webp"
         },
         {
           "id": "panfrances",
@@ -938,7 +941,7 @@
               "price": 150
             }
           ],
-          "img": "assets/panfrances.webp"
+          "img": "assets/cut/panfrances.webp"
         },
         {
           "id": "pandulce",
@@ -973,7 +976,7 @@
               "price": 78
             }
           ],
-          "img": "assets/pandulce.webp"
+          "img": "assets/cut/pandulce.webp"
         },
         {
           "id": "extras",
@@ -1089,10 +1092,11 @@
               "price": 75
             }
           ],
-          "img": "assets/postres.webp"
+          "img": "assets/cut/postres.webp"
         },
         {
           "id": "paletas-agua",
+          "word": "Agua",
           "title": "Paletas de Agua",
           "items": [
             {
@@ -1116,10 +1120,11 @@
               "price": 45
             }
           ],
-          "img": "assets/paletas-agua.webp"
+          "img": "assets/cut/paletas-agua.webp"
         },
         {
           "id": "paletas-leche",
+          "word": "Leche",
           "title": "Paletas de Leche",
           "note": "Todas a $40, excepto Baileys",
           "items": [
@@ -1204,10 +1209,11 @@
               "price": 55
             }
           ],
-          "img": "assets/paletas-leche.webp"
+          "img": "assets/cut/paletas-leche.webp"
         },
         {
           "id": "paletas-stevia",
+          "word": "Stevia",
           "title": "Paletas de Leche c/ Stevia",
           "items": [
             {
@@ -1231,10 +1237,11 @@
               "price": 45
             }
           ],
-          "img": "assets/paletas-stevia.webp"
+          "img": "assets/cut/paletas-stevia.webp"
         },
         {
           "id": "paletas-deslactosada",
+          "word": "Sin lactosa",
           "title": "Paletas Deslactosadas",
           "items": [
             {
@@ -1246,10 +1253,11 @@
               "price": 40
             }
           ],
-          "img": "assets/paletas-deslactosada.webp"
+          "img": "assets/cut/paletas-deslactosada.webp"
         },
         {
           "id": "temporada",
+          "word": "Temporada",
           "title": "Paleta de Temporada",
           "note": "Un sabor distinto cada mes",
           "items": [
@@ -1302,7 +1310,7 @@
               "desc": "Besitos de Nuez"
             }
           ],
-          "img": "assets/temporada.webp"
+          "img": "assets/cut/temporada.webp"
         }
       ],
       "tone": "#F3E3E6"

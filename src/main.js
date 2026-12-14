@@ -1,6 +1,9 @@
 import { mountHero } from './hero.js';
 import { mountCatalog } from './catalog.js';
 import { createSheet } from './sheet.js';
+import { rollText } from './text-roll.js';
+import { playOnView } from './in-view.js';
+import { mountOrder } from './order.js';
 
 const byId = id => document.getElementById(id);
 
@@ -22,14 +25,24 @@ function sheetUI() {
     body: byId('sheet-body'), close: byId('sheet-close') };
 }
 
+function orderUI() {
+  const dialog = byId('order');
+  return { dialog, panel: dialog.querySelector('.panel'), backdrop: dialog.querySelector('.backdrop'),
+    body: byId('order-body'), close: byId('order-close'),
+    pill: byId('order-pill'), pillCount: byId('order-count'), pillTotal: byId('order-total') };
+}
+
 async function start() {
+  document.querySelectorAll('.brand, .menu-title').forEach(el => rollText(el));
   const response = await fetch('menu.json');
   if (!response.ok) throw new Error('No se pudo cargar menu.json (' + response.status + ')');
   const menu = await response.json();
   const ui = heroUI();
   mountHero(ui, menu.featured);
   const catalog = mountCatalog(catalogUI(), menu.groups, createSheet(sheetUI()));
-  ui.cta.addEventListener('click', () => catalog.openSection(ui.cta.dataset.section));
+  ui.cta.addEventListener('click', () => catalog.openSection(ui.cta.dataset.section, ui.glass.querySelector('img')));
+  mountOrder(orderUI());
+  playOnView(document.querySelectorAll('.top .roll-host, .info .roll-host, .menu-title'));
 }
 
 start().catch(error => {

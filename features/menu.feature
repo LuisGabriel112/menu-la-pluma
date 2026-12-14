@@ -32,7 +32,7 @@ Característica: Menú interactivo de La Pluma
   Escenario: Explorar categorías sin scroll infinito
     Dado que bajo del hero
     Entonces veo tarjetas de categorías de "Bebidas", con foto cuando existe
-    Y cada tarjeta muestra cuántos productos tiene y desde qué precio
+    Y cada tarjeta muestra su nombre en grande detrás de la foto
 
   Escenario: Cambiar de grupo
     Cuando toco "Cocina"
@@ -47,3 +47,22 @@ Característica: Menú interactivo de La Pluma
     Dado que veo "Iced Matcha Latte" en el hero
     Cuando toco "Ver en el menú"
     Entonces se abre la hoja de "Matcha"
+
+  Escenario: Armar mi pedido
+    Dado que abro la categoría "Calientes"
+    Cuando toco el "+" de "Espresso" dos veces y el de "Americano" una vez
+    Entonces aparece "Mi pedido" con 3 productos y total $123
+    Y la lista se conserva si recargo la página
+
+  Escenario: Resaltar la búsqueda
+    Dado que escribo "frappe" en la búsqueda
+    Entonces "Frappé" aparece resaltado en cada resultado
+
+  Escenario: Arrastrar la bebida destacada
+    Cuando arrastro el vaso con el dedo y lo suelto lejos del centro
+    Entonces pasa a la siguiente bebida
+    Pero si lo suelto cerca del centro regresa a su lugar
+
+  Escenario: Bebidas destacadas en automático
+    Dado que no estoy tocando ni señalando el hero
+    Entonces cada 6 segundos pasa a la siguiente bebida destacada

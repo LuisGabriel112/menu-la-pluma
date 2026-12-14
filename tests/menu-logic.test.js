@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   formatMXN, priceOptions, normalizeText, filterSections, splitWord, wrapIndex, wordFontScale,
-  sectionSummary, staggerDelay,
+  sectionSummary, staggerDelay, ghostWords, matchRanges, orderKey, addToOrder, changeQty, orderTotals,
 } from '../src/menu-logic.js';
 
 test('formatMXN formats whole pesos with thousands separator', () => {
@@ -85,4 +85,43 @@ test('staggerDelay grows per index and caps long lists', () => {
   assert.equal(staggerDelay(0), 0);
   assert.equal(staggerDelay(2), 0.08);
   assert.equal(staggerDelay(50), 0.4);
+});
+
+test('ghostWords prefers the short word and measures the longest one', () => {
+  assert.deepEqual(ghostWords({ title: 'Paletas de Agua', word: 'Agua' }), { words: ['AGUA'], longest: 4 });
+  assert.deepEqual(ghostWords({ title: 'Hot Cakes' }), { words: ['HOT', 'CAKES'], longest: 5 });
+});
+
+test('ghostWords drops separators and counts accented letters once', () => {
+  assert.deepEqual(ghostWords({ title: 'Chips | Papas' }), { words: ['CHIPS', 'PAPAS'], longest: 5 });
+  assert.equal(ghostWords({ title: 'Té' }).longest, 2);
+});
+
+test('matchRanges finds the query ignoring accents and case', () => {
+  assert.deepEqual(matchRanges('Frappé Taro', 'frappe'), [[0, 6]]);
+  assert.deepEqual(matchRanges('Matcha con matcha', 'MATCHA'), [[0, 6], [11, 17]]);
+});
+
+test('matchRanges returns nothing for an empty or missing query', () => {
+  assert.deepEqual(matchRanges('Chai', '  '), []);
+  assert.deepEqual(matchRanges('Chai', 'taro'), []);
+});
+
+test('addToOrder starts a line at one and counts repeats', () => {
+  const line = { key: orderKey('chai', 'Chai', 'Fría 16oz'), name: 'Chai', label: 'Fría 16oz', amount: 86 };
+  const once = addToOrder([], line);
+  assert.equal(once[0].qty, 1);
+  assert.equal(addToOrder(once, line)[0].qty, 2);
+  assert.equal(once[0].qty, 1, 'the original order is not changed');
+});
+
+test('changeQty removes a line that reaches zero', () => {
+  const order = [{ key: 'a', amount: 10, qty: 1 }, { key: 'b', amount: 5, qty: 2 }];
+  assert.deepEqual(changeQty(order, 'a', -1).map(l => l.key), ['b']);
+  assert.equal(changeQty(order, 'b', 1)[1].qty, 3);
+});
+
+test('orderTotals adds quantities and money', () => {
+  assert.deepEqual(orderTotals([{ amount: 86, qty: 2 }, { amount: 39, qty: 1 }]), { count: 3, total: 211 });
+  assert.deepEqual(orderTotals([]), { count: 0, total: 0 });
 });

@@ -12,9 +12,9 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top"><span class="brand">La Pluma</span></header>
+<header class="top"><span class="brand roll-host">La Pluma</span></header>
 
-<section class="hero" aria-label="Bebidas destacadas">
+<section class="hero tucked" aria-label="Bebidas destacadas">
   <div class="stage" id="stage" aria-live="polite">
     <div class="word" id="word"><span class="half" id="h1"></span><span class="half" id="h2"></span></div>
     <div class="glass" id="glass"></div>
@@ -25,7 +25,7 @@
   <div class="info">
     <div class="row">
       <div>
-        <h1 class="name"><span id="name"></span><span class="tag" id="temp"></span></h1>
+        <h1 class="name roll-host"><span id="name"></span><span class="tag" id="temp"></span></h1>
         <p class="desc" id="desc"></p>
       </div>
       <div class="buy">
@@ -38,7 +38,7 @@
 </section>
 
 <main class="catalog">
-  <h2 class="menu-title">Menú</h2>
+  <h2 class="menu-title roll-host">Menú</h2>
   <div class="bar">
     <div class="groups" id="groups" role="tablist" aria-label="Grupos del menú"></div>
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -54,6 +54,17 @@
   <div class="panel">
     <button class="sheet-close" id="sheet-close" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div id="sheet-body"></div>
+  </div>
+</dialog>
+
+<button class="order-pill" id="order-pill" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+  Mi pedido <b id="order-count">0</b><span id="order-total">$0</span></button>
+
+<dialog class="sheet" id="order" aria-label="Mi pedido">
+  <div class="backdrop"></div>
+  <div class="panel">
+    <button class="sheet-close" id="order-close" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div id="order-body"></div>
   </div>
 </dialog>
 

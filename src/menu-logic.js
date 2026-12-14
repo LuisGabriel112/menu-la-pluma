@@ -58,3 +58,47 @@ const STAGGER_MAX = 0.4;
 export function staggerDelay(index) {
   return Math.min(STAGGER_MAX, Math.round(index * STAGGER_STEP * 100) / 100);
 }
+
+// Big decorative word behind a card's photo: the short "word" if the section has one, else its title.
+// The longest word sets the font size, so every card fills its width the same way.
+export function ghostWords(section) {
+  const words = (section.word ?? section.title).toUpperCase().split(/[\s|&/]+/).filter(Boolean);
+  return { words, longest: Math.max(...words.map(w => [...w].length)) };
+}
+
+// Where the (accent-insensitive) query appears in the original text, as [start, end) index pairs.
+// Each original character is normalized on its own, so indices map back to the text as written.
+export function matchRanges(text, rawQuery) {
+  const query = normalizeText(rawQuery);
+  if (!query) return [];
+  const chars = [...text];
+  const folded = chars.map(c => normalizeText(c) || c);
+  const ranges = [];
+  for (let start = 0; start < chars.length; start++) {
+    let joined = '';
+    for (let end = start; end < chars.length && joined.length < query.length; end++) {
+      joined += folded[end];
+      if (joined === query) { ranges.push([start, end + 1]); start = end; break; }
+    }
+  }
+  return ranges;
+}
+
+// "Mi pedido": a list of lines { key, name, label, amount, qty }. Pure, so every change returns a new list.
+export function orderKey(section, name, label) {
+  return [section, name, label].join('|');
+}
+
+export function addToOrder(order, line) {
+  const found = order.find(l => l.key === line.key);
+  if (found) return order.map(l => l.key === line.key ? { ...l, qty: l.qty + 1 } : l);
+  return [...order, { ...line, qty: 1 }];
+}
+
+export function changeQty(order, key, delta) {
+  return order.map(l => l.key === key ? { ...l, qty: l.qty + delta } : l).filter(l => l.qty > 0);
+}
+
+export function orderTotals(order) {
+  return order.reduce((t, l) => ({ count: t.count + l.qty, total: t.total + l.qty * l.amount }), { count: 0, total: 0 });
+}
