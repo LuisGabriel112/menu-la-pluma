@@ -39,6 +39,11 @@ function tourUI() {
     title: byId('tour-title'), text: byId('tour-text'), skip: byId('tour-skip'), back: byId('tour-back'), next: byId('tour-next') };
 }
 
+function introUI(glass) {
+  return { overlay: byId('intro'), brand: byId('intro-brand'), quill: byId('intro-quill'), rule: byId('intro-rule'),
+    sub: byId('intro-sub'), reel: byId('intro-reel'), reelImg: byId('intro-reel-img'), glass };
+}
+
 async function start() {
   document.querySelectorAll('.brand, .menu-title').forEach(el => rollText(el));
   const response = await fetch('menu.json');
@@ -52,7 +57,7 @@ async function start() {
   playOnView(document.querySelectorAll('.top .roll-host, .info .roll-host, .menu-title'));
   const tour = createTour(tourUI());
   byId('tour-open').addEventListener('click', tour.start);
-  await playIntro(byId('intro'), byId('intro-brand'), ui.glass);
+  await playIntro(introUI(ui.glass), menu.featured);
   tour.startIfFirstVisit();
 }
 

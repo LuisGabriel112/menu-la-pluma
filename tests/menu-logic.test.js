@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   formatMXN, priceOptions, normalizeText, filterSections, splitWord, wrapIndex, wordFontScale,
   sectionSummary, staggerDelay, ghostWords, matchRanges, orderKey, addToOrder, changeQty, orderTotals,
-  stepAfter, shouldAutoTour, tooltipSide,
+  stepAfter, shouldAutoTour, tooltipSide, railStep,
 } from '../src/menu-logic.js';
 
 test('formatMXN formats whole pesos with thousands separator', () => {
@@ -142,4 +142,9 @@ test('shouldAutoTour solo en la primera visita', () => {
 test('tooltipSide pone la tarjeta donde hay más espacio', () => {
   assert.equal(tooltipSide({ top: 100, bottom: 200 }, 800), 'below');
   assert.equal(tooltipSide({ top: 600, bottom: 700 }, 800), 'above');
+});
+
+test('railStep avanza casi una pantalla de fila, nunca menos de una tarjeta', () => {
+  assert.equal(railStep(1000), 800);
+  assert.equal(railStep(100), 160);
 });

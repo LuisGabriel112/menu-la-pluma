@@ -116,3 +116,9 @@ export function shouldAutoTour(storedFlag) {
 export function tooltipSide(rect, viewportHeight) {
   return viewportHeight - rect.bottom >= rect.top ? 'below' : 'above';
 }
+
+// Carousel rows: an arrow press moves about 80% of the visible rail, at least one card's width.
+const MIN_RAIL_STEP = 160;
+export function railStep(visibleWidth) {
+  return Math.max(MIN_RAIL_STEP, Math.round(visibleWidth * 0.8));
+}

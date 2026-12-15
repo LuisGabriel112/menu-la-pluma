@@ -29,14 +29,17 @@ Característica: Menú interactivo de La Pluma
     Dado que escribo "sushi" en la búsqueda
     Entonces veo un mensaje de que no hay resultados
 
-  Escenario: Explorar categorías sin scroll infinito
+  Escenario: Explorar categorías en filas tipo carrusel
     Dado que bajo del hero
-    Entonces veo tarjetas de categorías de "Bebidas", con foto cuando existe
+    Entonces veo una fila por grupo: "Bebidas", "Cocina" y "Postres"
+    Y cada fila se desliza de lado con las tarjetas de sus categorías, con foto cuando existe
     Y cada tarjeta muestra su nombre en grande detrás de la foto
+    Y en computadora cada fila tiene flechas para avanzar y regresar
 
-  Escenario: Cambiar de grupo
-    Cuando toco "Cocina"
-    Entonces las tarjetas cambian a las categorías de cocina con animación
+  Escenario: Saltar a un grupo
+    Cuando toco "Cocina" en la barra
+    Entonces la página baja hasta la fila de Cocina
+    Y al hacer scroll la barra marca el grupo de la fila que estoy viendo
 
   Escenario: Abrir una categoría
     Cuando toco la tarjeta "Chilaquiles"

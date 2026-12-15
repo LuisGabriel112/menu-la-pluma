@@ -9,9 +9,9 @@ const PAD = 8;
 export const TOUR_STEPS = [
   { target: '#stage', title: 'Bebidas de la casa', text: 'Desliza o usa las flechas para conocer nuestras favoritas.' },
   { target: '#cta', title: 'Ver en el menú', text: 'Toca aquí para ver esa bebida con todos sus tamaños y precios.' },
-  { target: '#groups', title: 'Tres secciones', text: 'Cambia entre Bebidas, Cocina y Postres.' },
+  { target: '#groups', title: 'Tres secciones', text: 'Toca Bebidas, Cocina o Postres para saltar a su fila.' },
   { target: '.search', title: 'Busca lo que quieras', text: 'Escribe “frappé” o “chilaquiles” y lo encuentras al instante.' },
-  { target: '#grid .card', title: 'Abre una categoría', text: 'Toca cualquier tarjeta para ver todos sus productos.' },
+  { target: '#grid .card', title: 'Abre una categoría', text: 'Desliza cada fila de lado y toca una tarjeta para ver sus productos.' },
 ];
 
 function spotBox(element) {

@@ -34,14 +34,35 @@ export function moveIndicator(indicator, target) {
   return run(indicator, { left: target.offsetLeft + 'px', width: target.offsetWidth + 'px' }, { duration: 0.4 });
 }
 
-export function lettersIn(letters) {
+// Intro: each letter rises out of a blur while the word's tracking tightens.
+export function lettersIn(letters, word) {
+  run(word, { letterSpacing: ['0.6em', '0.08em'] }, { duration: 1.6 });
   return Promise.all([...letters].map((el, index) =>
-    run(el, { opacity: [0, 1], transform: ['translateY(60%)', 'translateY(0%)'] },
-      { duration: 0.6, delay: 0.15 + index * 0.06 })));
+    run(el, { opacity: [0, 1], filter: ['blur(14px)', 'blur(0px)'], transform: ['translateY(45%)', 'translateY(0%)'] },
+      { duration: 0.9, delay: 0.35 + index * 0.05 })));
 }
 
-export function curtainUp(overlay) {
-  return run(overlay, { transform: ['translateY(0%)', 'translateY(-100%)'] }, { duration: 0.8, ease: [0.76, 0, 0.24, 1] });
+export function drawLine(path, duration = 1.2) {
+  const length = path.getTotalLength();
+  path.style.strokeDasharray = length;
+  return run(path, { strokeDashoffset: [length, 0] }, { duration, ease: [0.65, 0, 0.35, 1] });
+}
+
+export function riseIn(element, delay = 0) {
+  return run(element, { opacity: [0, 1], transform: ['translateY(10px)', 'translateY(0px)'] }, { duration: 0.6, delay });
+}
+
+export function flash(element) {
+  return run(element, { opacity: [0, 1], transform: ['scale(.8) rotate(-6deg)', 'scale(1) rotate(0deg)'] }, { duration: 0.28 });
+}
+
+export function irisOpen(element, origin) {
+  return run(element, { clipPath: [`circle(64px at ${origin})`, `circle(150% at ${origin})`] },
+    { duration: 0.9, ease: [0.76, 0, 0.24, 1] });
+}
+
+export function fadeOut(element, duration = 0.4) {
+  return run(element, { opacity: [1, 0] }, { duration });
 }
 
 export function popIn(element, delay = 0) {
