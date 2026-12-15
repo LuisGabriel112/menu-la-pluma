@@ -4,7 +4,8 @@ import { rollText } from './text-roll.js';
 import { playOnce } from './in-view.js';
 import { buzz } from './haptics.js';
 
-const SWAP_MS = 520;
+const SWAP_MS = 300;        // the old glass is mostly faded by now (ease-out), so the new one overlaps it
+const THROWN_SWAP_MS = 120; // a thrown glass is already off screen: bring the next one in almost at once
 const DRAG_START_PX = 6;      // movement before a press becomes a drag
 const THROW_SHARE = 0.22;     // drag past this share of the stage width to change drink
 const THROW_SPEED = 0.4;      // px/ms: a quick flick changes drink even if short
@@ -61,6 +62,7 @@ function paint(ui, drink, index) {
 }
 
 function animateSwap(ui, dir, swap) {
+  const thrown = (parseFloat(ui.stage.parentElement.style.getPropertyValue('--dx')) || 0) !== 0;
   staggerLetters(ui.word, dir);
   ui.word.className = 'word out ' + dir;
   ui.glass.className = 'glass out ' + dir;
@@ -73,7 +75,7 @@ function animateSwap(ui, dir, swap) {
     staggerLetters(ui.word, dir);
     ui.glass.className = 'glass';
     ui.word.className = 'word';
-  }, SWAP_MS);
+  }, thrown ? THROWN_SWAP_MS : SWAP_MS);
 }
 
 function bindInput(ui, step) {
@@ -177,6 +179,11 @@ function playIntro(ui) {
   requestAnimationFrame(() => setTimeout(() => hero.classList.remove('tucked'), 350));
 }
 
+// Decode every hero photo up front so a swap never shows an empty stage while one loads.
+function preload(drinks) {
+  drinks.filter(d => d.img).forEach(d => { const img = new Image(); img.src = d.img; img.decode().catch(() => {}); });
+}
+
 export function mountHero(ui, drinks) {
   let index = 0;
   let busy = false;
@@ -196,6 +203,7 @@ export function mountHero(ui, drinks) {
   bindInput(ui, step);
   bindDrag(ui, step);
   bindAutoplay(ui, step);
+  preload(drinks);
   paint(ui, drinks[0], 0);
   playIntro(ui);
 }
