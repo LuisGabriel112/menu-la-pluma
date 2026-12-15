@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top"><span class="brand roll-host">La Pluma</span></header>
+<div class="intro" id="intro" aria-hidden="true"><div class="intro-brand" id="intro-brand">La Pluma</div><p class="intro-sub">Menú</p></div>
+<header class="top"><span class="brand roll-host">La Pluma</span><button class="help" id="tour-open" aria-label="Ver tour guiado">?</button></header>
 
 <section class="hero tucked" aria-label="Bebidas destacadas">
   <div class="stage" id="stage" aria-live="polite">
@@ -67,6 +68,15 @@
     <div id="order-body"></div>
   </div>
 </dialog>
+<div class="tour" id="tour" hidden>
+  <div class="tour-spot" id="tour-spot"></div>
+  <div class="tour-card" id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+    <p class="tour-count" id="tour-count"></p>
+    <h3 id="tour-title"></h3>
+    <p class="tour-text" id="tour-text"></p>
+    <div class="tour-actions"><button class="tour-skip" id="tour-skip">Saltar</button><span></span><button class="tour-back" id="tour-back">Atrás</button><button class="tour-next" id="tour-next">Siguiente</button></div>
+  </div>
+</div>
 
 <script type="module" src="src/main.js"></script>
 </body>

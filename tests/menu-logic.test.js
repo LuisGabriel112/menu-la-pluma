@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   formatMXN, priceOptions, normalizeText, filterSections, splitWord, wrapIndex, wordFontScale,
   sectionSummary, staggerDelay, ghostWords, matchRanges, orderKey, addToOrder, changeQty, orderTotals,
+  stepAfter, shouldAutoTour, tooltipSide,
 } from '../src/menu-logic.js';
 
 test('formatMXN formats whole pesos with thousands separator', () => {
@@ -124,4 +125,21 @@ test('changeQty removes a line that reaches zero', () => {
 test('orderTotals adds quantities and money', () => {
   assert.deepEqual(orderTotals([{ amount: 86, qty: 2 }, { amount: 39, qty: 1 }]), { count: 3, total: 211 });
   assert.deepEqual(orderTotals([]), { count: 0, total: 0 });
+});
+
+test('stepAfter avanza, retrocede sin bajar de 0 y marca fin', () => {
+  assert.equal(stepAfter(0, 1, 5), 1);
+  assert.equal(stepAfter(0, -1, 5), 0);
+  assert.equal(stepAfter(3, -1, 5), 2);
+  assert.equal(stepAfter(4, 1, 5), -1);
+});
+
+test('shouldAutoTour solo en la primera visita', () => {
+  assert.equal(shouldAutoTour(null), true);
+  assert.equal(shouldAutoTour('1'), false);
+});
+
+test('tooltipSide pone la tarjeta donde hay más espacio', () => {
+  assert.equal(tooltipSide({ top: 100, bottom: 200 }, 800), 'below');
+  assert.equal(tooltipSide({ top: 600, bottom: 700 }, 800), 'above');
 });

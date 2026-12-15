@@ -66,3 +66,22 @@ Característica: Menú interactivo de La Pluma
   Escenario: Bebidas destacadas en automático
     Dado que no estoy tocando ni señalando el hero
     Entonces cada 6 segundos pasa a la siguiente bebida destacada
+
+  Escenario: Animación de entrada
+    Dado que abro el menú
+    Entonces veo la marca "La Pluma" aparecer letra por letra
+    Y la cortina se retira para mostrar la bebida destacada
+    Y si toco la pantalla la animación se salta
+    Y con movimiento reducido no hay animación de entrada
+
+  Escenario: Tour guiado en la primera visita
+    Dado que es mi primera visita
+    Cuando termina la animación de entrada
+    Entonces aparece un tour de 5 pasos que resalta cada parte del menú
+    Y puedo avanzar con "Siguiente", regresar con "Atrás" o salir con "Saltar"
+    Y al terminar o saltar el tour no vuelve a aparecer solo
+
+  Escenario: Repetir el tour
+    Dado que ya vi el tour
+    Cuando toco el botón "?" del encabezado
+    Entonces el tour empieza de nuevo desde el paso 1

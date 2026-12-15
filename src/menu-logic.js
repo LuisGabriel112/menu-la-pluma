@@ -102,3 +102,17 @@ export function changeQty(order, key, delta) {
 export function orderTotals(order) {
   return order.reduce((t, l) => ({ count: t.count + l.qty, total: t.total + l.qty * l.amount }), { count: 0, total: 0 });
 }
+
+// Tour: returns the next step index, or -1 once the user moves past the last step.
+export function stepAfter(index, direction, total) {
+  const next = Math.max(0, index + direction);
+  return next >= total ? -1 : next;
+}
+
+export function shouldAutoTour(storedFlag) {
+  return storedFlag === null;
+}
+
+export function tooltipSide(rect, viewportHeight) {
+  return viewportHeight - rect.bottom >= rect.top ? 'below' : 'above';
+}

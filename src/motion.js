@@ -33,3 +33,27 @@ export function sheetOut(panel, backdrop) {
 export function moveIndicator(indicator, target) {
   return run(indicator, { left: target.offsetLeft + 'px', width: target.offsetWidth + 'px' }, { duration: 0.4 });
 }
+
+export function lettersIn(letters) {
+  return Promise.all([...letters].map((el, index) =>
+    run(el, { opacity: [0, 1], transform: ['translateY(60%)', 'translateY(0%)'] },
+      { duration: 0.6, delay: 0.15 + index * 0.06 })));
+}
+
+export function curtainUp(overlay) {
+  return run(overlay, { transform: ['translateY(0%)', 'translateY(-100%)'] }, { duration: 0.8, ease: [0.76, 0, 0.24, 1] });
+}
+
+export function popIn(element, delay = 0) {
+  return run(element, { opacity: [0, 1], transform: ['scale(.85) translateY(30px)', 'scale(1) translateY(0px)'] },
+    { duration: 0.9, delay });
+}
+
+export function moveSpot(spot, box) {
+  return run(spot, { top: box.top + 'px', left: box.left + 'px', width: box.width + 'px', height: box.height + 'px' },
+    { duration: 0.45 });
+}
+
+export function fadeIn(element) {
+  return run(element, { opacity: [0, 1], transform: ['translateY(8px)', 'translateY(0px)'] }, { duration: 0.35 });
+}

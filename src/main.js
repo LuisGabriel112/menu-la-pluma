@@ -4,6 +4,8 @@ import { createSheet } from './sheet.js';
 import { rollText } from './text-roll.js';
 import { playOnView } from './in-view.js';
 import { mountOrder } from './order.js';
+import { playIntro } from './intro.js';
+import { createTour } from './tour.js';
 
 const byId = id => document.getElementById(id);
 
@@ -32,6 +34,11 @@ function orderUI() {
     pill: byId('order-pill'), pillCount: byId('order-count'), pillTotal: byId('order-total') };
 }
 
+function tourUI() {
+  return { root: byId('tour'), spot: byId('tour-spot'), card: byId('tour-card'), count: byId('tour-count'),
+    title: byId('tour-title'), text: byId('tour-text'), skip: byId('tour-skip'), back: byId('tour-back'), next: byId('tour-next') };
+}
+
 async function start() {
   document.querySelectorAll('.brand, .menu-title').forEach(el => rollText(el));
   const response = await fetch('menu.json');
@@ -43,9 +50,14 @@ async function start() {
   ui.cta.addEventListener('click', () => catalog.openSection(ui.cta.dataset.section, ui.glass.querySelector('img')));
   mountOrder(orderUI());
   playOnView(document.querySelectorAll('.top .roll-host, .info .roll-host, .menu-title'));
+  const tour = createTour(tourUI());
+  byId('tour-open').addEventListener('click', tour.start);
+  await playIntro(byId('intro'), byId('intro-brand'), ui.glass);
+  tour.startIfFirstVisit();
 }
 
 start().catch(error => {
+  byId('intro')?.remove();
   byId('grid').innerHTML = '<p class="empty">No pudimos cargar el menú. Recarga la página.</p>';
   console.error(error);
 });
