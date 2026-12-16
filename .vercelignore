@@ -4,7 +4,3 @@ features/
 .claude/
 .mcp.json
 serve.mjs
-admin.html
-admin.css
-src/admin.js
-src/menu-admin.js

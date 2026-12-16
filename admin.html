@@ -13,10 +13,22 @@
 <body>
 <header class="a-top">
   <h1>La Pluma <span>· Administrar menú</span></h1>
-  <a href="index.html" target="_blank" rel="noopener">Ver menú ↗</a>
+  <nav><a href="index.html" target="_blank" rel="noopener">Ver menú ↗</a>
+    <button class="a-ghost" id="logout" hidden>Cerrar sesión</button></nav>
 </header>
 
-<main class="a-main">
+<section class="a-login" id="login" hidden>
+  <form id="login-form" novalidate>
+    <h2>Iniciar sesión</h2>
+    <p>Solo para el equipo de La Pluma.</p>
+    <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="a-errors" id="login-error" role="alert" hidden></p>
+    <button type="submit" class="a-primary">Entrar</button>
+    <a href="index.html">← Volver al menú</a>
+  </form>
+</section>
+
+<main class="a-main" id="app" hidden>
   <div class="a-bar">
     <div class="a-groups" id="groups" role="tablist" aria-label="Grupos del menú"></div>
     <input id="search" type="search" placeholder="Buscar producto" aria-label="Buscar producto" autocomplete="off">

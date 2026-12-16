@@ -115,6 +115,8 @@ mark{background:color-mix(in srgb,var(--accent) 22%,transparent);color:inherit;b
 @media (hover:hover){.chip:hover{border-color:var(--ink)}.add:hover{background:var(--accent);color:var(--on-accent)}}
 .empty{padding:48px 0;text-align:center;color:var(--muted);font-size:18px}
 .foot{margin-top:48px;margin-bottom:70px;color:var(--muted);font-size:15px;text-align:center}
+.admin-link{display:block;width:max-content;margin:14px auto 0;color:inherit;font-size:13px;opacity:.6}
+.admin-link:hover{opacity:1}
 
 
 /* Intro */

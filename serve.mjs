@@ -1,6 +1,7 @@
 // Minimal static server for local preview (ES modules and fetch need http://, not file://).
-// Also serves the admin API: PUT /api/menu overwrites menu.json. It only answers requests from this
-// computer, so nobody on the café's Wi-Fi can change prices.
+// Also serves the admin API the same way api/menu.js does on Vercel, but on local files:
+// GET /api/menu → { menu, sha: null }; PUT /api/menu ← { menu } overwrites menu.json. Writes only come
+// from this computer (no password here), so nobody on the café's Wi-Fi can change prices.
 import { createServer } from 'node:http';
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -36,20 +37,28 @@ async function readBody(req) {
 async function saveMenu(req, res) {
   if (!isLocal(req)) return sendJSON(res, 403, { errors: ['Solo se puede editar desde esta computadora.'] });
   let menu;
-  try { menu = JSON.parse(await readBody(req)); } catch { return sendJSON(res, 400, { errors: ['JSON inválido.'] }); }
+  try { ({ menu } = JSON.parse(await readBody(req))); } catch { return sendJSON(res, 400, { errors: ['JSON inválido.'] }); }
   const errors = validateMenu(menu);
   if (errors.length) return sendJSON(res, 422, { errors });
   // Write to a temp file and rename, so a crash mid-write never leaves a half-written menu.json.
   const tmp = MENU_FILE + '.tmp';
   await writeFile(tmp, JSON.stringify(menu, null, 2) + '\n', 'utf8');
   await rename(tmp, MENU_FILE);
-  sendJSON(res, 200, { ok: true });
+  sendJSON(res, 200, { ok: true, sha: null });
 }
 
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://x');
+  if (pathname === '/api/login') {
+    if (req.method !== 'POST') return res.writeHead(405, { Allow: 'POST' }).end();
+    return isLocal(req)
+      ? sendJSON(res, 200, { ok: true, local: true })
+      : sendJSON(res, 403, { errors: ['Solo se puede editar desde esta computadora.'] });
+  }
   if (pathname === '/api/menu') {
-    if (req.method !== 'PUT') return res.writeHead(405, { Allow: 'PUT' }).end();
+    if (req.method === 'GET') return readFile(MENU_FILE, 'utf8').then(text => sendJSON(res, 200, { menu: JSON.parse(text), sha: null }))
+      .catch(() => sendJSON(res, 500, { errors: ['No se pudo leer menu.json.'] }));
+    if (req.method !== 'PUT') return res.writeHead(405, { Allow: 'GET, PUT' }).end();
     return saveMenu(req, res).catch(error => { console.error(error); sendJSON(res, 500, { errors: ['No se pudo guardar.'] }); });
   }
   const file = resolvePath(req.url);

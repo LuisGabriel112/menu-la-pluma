@@ -1,5 +1,6 @@
-// Admin page: create, edit, delete and reorder products. Every change is saved to menu.json
-// through serve.mjs (PUT /api/menu), so it only works while running `npm run dev` on this computer.
+// Admin page: create, edit, delete and reorder products. Every change is saved through /api/menu:
+// on Vercel (api/menu.js) it is committed to GitHub and the site republishes in a minute or two;
+// locally (`npm run dev`, serve.mjs) it overwrites menu.json on this computer.
 import { allSections, addItem, updateItem, deleteItem, moveItem, itemFromForm, formFromItem } from './menu-admin.js';
 import { priceOptions, formatMXN, filterSections } from './menu-logic.js';
 import { escapeHTML } from './item-markup.js';
@@ -9,9 +10,13 @@ const ui = {
   groups: byId('groups'), search: byId('search'), list: byId('list'), add: byId('new'), status: byId('status'),
   editor: byId('editor'), form: byId('form'), title: byId('editor-title'), prices: byId('prices'),
   addPrice: byId('add-price'), errors: byId('errors'), cancel: byId('cancel'),
+  login: byId('login'), loginForm: byId('login-form'), loginError: byId('login-error'),
+  app: byId('app'), logout: byId('logout'),
 };
+const PASSWORD_KEY = 'lapluma-admin-password';
 
 let menu = null;
+let sha = null; // version of the menu in GitHub this page is editing; null when running locally
 let activeGroup = 0;
 let editing = null; // { sectionId, index } while editing; null when creating
 let statusTimer = 0;
@@ -24,22 +29,72 @@ function showStatus(text, isError = false) {
   statusTimer = setTimeout(() => { ui.status.hidden = true; }, isError ? 6000 : 2200);
 }
 
+// Reads the menu through the API, so the admin sees the latest saved version even before Vercel republishes.
 async function loadMenu() {
-  const response = await fetch('menu.json', { cache: 'no-store' });
-  if (!response.ok) throw new Error('No se pudo cargar menu.json (' + response.status + ')');
-  return response.json();
+  const response = await fetch('api/menu', { cache: 'no-store' });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error((result.errors ?? ['No se pudo cargar el menú (' + response.status + ')']).join(' '));
+  sha = result.sha;
+  return result.menu;
 }
 
-// Saves the whole menu; on failure reloads what is on disk so the page never shows unsaved data as saved.
-async function commit(next, message) {
+const authHeader = () => ({ Authorization: 'Bearer ' + (sessionStorage.getItem(PASSWORD_KEY) ?? '') });
+
+// Login screen: nothing of the admin shows until /api/login accepts the password.
+// Locally (npm run dev) the server lets this computer in without one.
+function showLogin(message = '') {
+  ui.app.hidden = true;
+  ui.logout.hidden = true;
+  ui.login.hidden = false;
+  ui.loginError.textContent = message;
+  ui.loginError.hidden = !message;
+  ui.loginForm.elements.password.focus();
+}
+
+async function enter() {
+  const response = await fetch('api/login', { method: 'POST', headers: authHeader() }).catch(() => null);
+  if (!response) return showLogin('No hay conexión con el servidor.');
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    sessionStorage.removeItem(PASSWORD_KEY);
+    if (response.status !== 401) return showLogin(result.errors?.[0] ?? 'Error ' + response.status);
+    return showLogin(ui.loginForm.elements.password.value ? 'Contraseña incorrecta.' : '');
+  }
+  ui.login.hidden = true;
+  ui.app.hidden = false;
+  ui.logout.hidden = Boolean(result.local);
   try {
-    const response = await fetch('api/menu', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(next) });
+    menu = await loadMenu();
+    render();
+  } catch (error) {
+    ui.list.innerHTML = `<p class="a-empty">${escapeHTML(error.message)}</p>`;
+  }
+}
+
+async function put(next, message) {
+  return fetch('api/menu', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...authHeader() },
+    body: JSON.stringify({ menu: next, sha, message }),
+  });
+}
+
+// Saves the whole menu; on failure reloads the saved one so the page never shows unsaved data as saved.
+async function commit(next, message) {
+  showStatus('Guardando…');
+  try {
+    const response = await put(next, message);
+    if (response.status === 401) {
+      sessionStorage.removeItem(PASSWORD_KEY);
+      return showLogin('Tu sesión expiró o cambió la contraseña. Entra de nuevo.');
+    }
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error((result.errors ?? ['Error ' + response.status]).join(' '));
     menu = next;
-    showStatus(message);
+    sha = result.sha ?? null;
+    showStatus(message + (sha ? ' · en el menú público en 1–2 min' : ''));
   } catch (error) {
-    showStatus('No se guardó: ' + (error.message.includes('fetch') ? 'abre esta página con "npm run dev".' : error.message), true);
+    showStatus('No se guardó: ' + error.message, true);
     menu = await loadMenu().catch(() => menu);
   }
   render();
@@ -160,7 +215,17 @@ ui.add.addEventListener('click', () => openEditor(null));
 ui.addPrice.addEventListener('click', () => priceRow());
 ui.cancel.addEventListener('click', () => ui.editor.close());
 ui.form.addEventListener('submit', submitEditor);
+ui.loginForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const password = ui.loginForm.elements.password.value;
+  if (!password) return showLogin('Escribe la contraseña.');
+  sessionStorage.setItem(PASSWORD_KEY, password);
+  enter();
+});
+ui.logout.addEventListener('click', () => {
+  sessionStorage.removeItem(PASSWORD_KEY);
+  ui.loginForm.reset();
+  showLogin();
+});
 
-loadMenu()
-  .then(data => { menu = data; render(); })
-  .catch(error => { ui.list.innerHTML = '<p class="a-empty">No se pudo cargar el menú.</p>'; console.error(error); });
+enter();

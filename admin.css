@@ -9,6 +9,17 @@ button{cursor:pointer}
 .a-top h1{margin:0;font-family:"League Gothic";font-weight:400;font-size:34px;letter-spacing:.08em;text-transform:uppercase}
 .a-top h1 span{color:var(--muted)}
 .a-top a{color:var(--accent);font-weight:600;text-decoration:none}
+.a-top nav{display:flex;align-items:center;gap:14px}
+
+.a-login{min-height:70vh;display:grid;place-items:center;padding:24px}
+.a-login form{width:min(380px,100%);display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 20px 50px rgba(31,29,24,.08)}
+.a-login h2{margin:0;font-family:"League Gothic";font-weight:400;font-size:36px;text-transform:uppercase}
+.a-login p{margin:0;color:var(--muted)}
+.a-login label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.a-login input{border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:16px}
+.a-login .a-errors{padding:10px 14px}
+.a-login a{color:var(--muted);text-align:center;font-size:14px}
+[hidden]{display:none!important}
 
 .a-main{max-width:920px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 80px}
 .a-bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
