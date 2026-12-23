@@ -13,7 +13,7 @@ function cardMarkup(section, tone) {
     ? `<span class="photo" style="--img:url('${section.img}')"><span class="knock"></span><img src="${section.img}" alt="" loading="lazy"></span>`
     : '';
   return `<button class="card" data-id="${section.id}" style="--tone:${tone}">
-    <span class="art">${ghostMarkup(ghostWords(section))}${photo}</span>
+    <span class="art"><i class="fan"></i>${ghostMarkup(ghostWords(section))}${photo}</span>
     <span class="sr">${escapeHTML(section.title)} · ${count} productos${from}</span></button>`;
 }
 

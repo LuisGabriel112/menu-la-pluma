@@ -13,7 +13,8 @@ Característica: Menú interactivo de La Pluma
     Dado que estoy en la última bebida destacada
     Cuando presiono "siguiente" o deslizo a la izquierda
     Entonces regreso a la primera bebida destacada
-    Y cambian los colores de fondo y acento
+    Y dos alas de plumas se cierran sobre la pantalla con los colores de la nueva bebida
+    Y al abrirse sueltan plumas y un abanico se despliega detrás del vaso
 
   Escenario: Precios con tamaños o temperaturas
     Dado un producto con precios "Caliente 10oz", "Fría 16oz" y "Frappé 16oz"
@@ -62,12 +63,12 @@ Característica: Menú interactivo de La Pluma
 
   Escenario: Bebidas destacadas en automático
     Dado que no estoy tocando ni señalando el hero
-    Entonces cada 6 segundos pasa a la siguiente bebida destacada
+    Entonces cada 8 segundos pasa a la siguiente bebida destacada
 
   Escenario: Animación de entrada
     Dado que abro el menú
     Entonces veo la marca "La Pluma" aparecer letra por letra
-    Y la cortina se retira para mostrar la bebida destacada
+    Y una pluma flota sobre la marca
     Y si toco la pantalla la animación se salta
     Y con movimiento reducido no hay animación de entrada
 
@@ -75,7 +76,7 @@ Característica: Menú interactivo de La Pluma
     Dado que la intro dibuja la pluma y escribe "La Pluma"
     Entonces aparecen dos opciones: "Ver el menú" y "Déjanos tu reseña"
     Cuando toco "Ver el menú"
-    Entonces pasan las bebidas destacadas y un círculo se abre hacia el menú
+    Entonces la pluma cae, las alas se cierran y al abrirse aparece la primera bebida
     Cuando en cambio toco "Déjanos tu reseña"
     Entonces se abre el formulario de reseña de Google del café en otra pestaña
     Y si el enlace trae "?place=<Place ID>" se usa ese lugar
@@ -91,3 +92,17 @@ Característica: Menú interactivo de La Pluma
     Dado que ya vi el tour
     Cuando toco el botón "?" del encabezado
     Entonces el tour empieza de nuevo desde el paso 1
+
+  Escenario: Celular sin gráficos 3D
+    Dado que el dispositivo no puede dibujar las plumas o no cargan a tiempo
+    Entonces el hero funciona con las fotos y la palabra sin plumas
+    Y la entrada pasa las bebidas destacadas y abre un círculo hacia el menú
+
+  Escenario: Plumas con movimiento reducido
+    Dado que el dispositivo pide movimiento reducido
+    Cuando cambio de bebida
+    Entonces el abanico aparece ya abierto, sin alas ni plumas en el aire
+
+  Escenario: Celular modesto
+    Dado que el celular dibuja las plumas a menos de 26 cuadros por segundo
+    Entonces baja su resolución por pasos hasta que se mueva fluido

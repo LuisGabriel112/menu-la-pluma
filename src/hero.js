@@ -3,9 +3,11 @@ import { drinkSVG } from './drink-art.js';
 import { rollText } from './text-roll.js';
 import { playOnce } from './in-view.js';
 import { buzz } from './haptics.js';
+import { COVER_MS } from './feather-logic.js';
 
 const SWAP_MS = 300;        // the old glass is mostly faded by now (ease-out), so the new one overlaps it
 const THROWN_SWAP_MS = 120; // a thrown glass is already off screen: bring the next one in almost at once
+const LIVE_BUSY_MS = COVER_MS + 250; // the wings are open enough to take the next swipe
 const DRAG_START_PX = 6;      // movement before a press becomes a drag
 const THROW_SHARE = 0.22;     // drag past this share of the stage width to change drink
 const THROW_SPEED = 0.4;      // px/ms: a quick flick changes drink even if short
@@ -82,6 +84,12 @@ function animateSwap(ui, dir, swap) {
     ui.glass.className = 'glass';
     ui.word.className = 'word';
   }, thrown ? THROWN_SWAP_MS : SWAP_MS);
+}
+
+// With the feather stage the text changes while the wings cover the screen.
+function coverSwap(ui, stage, target, swap) {
+  stage.show(target);
+  setTimeout(() => { setDrag(ui.stage.parentElement, 0); swap(); }, COVER_MS);
 }
 
 function bindInput(ui, step) {
@@ -198,13 +206,16 @@ function preload(drinks) {
 export function mountHero(ui, drinks) {
   let index = 0;
   let busy = false;
+  let live = null; // the feather stage, once it takes over from the photos
   const go = (target, dir) => {
     const next = wrapIndex(target, drinks.length);
     if (next === index || busy) return false;
     busy = true;
     buzz(8);
-    animateSwap(ui, dir || (next > index ? 'next' : 'prev'), () => { index = next; paint(ui, drinks[index], index); });
-    setTimeout(() => { busy = false; }, SWAP_MS * 2);
+    const swap = () => { index = next; paint(ui, drinks[index], index); };
+    if (live) coverSwap(ui, live, next, swap);
+    else animateSwap(ui, dir || (next > index ? 'next' : 'prev'), swap);
+    setTimeout(() => { busy = false; }, live ? LIVE_BUSY_MS : SWAP_MS * 2);
     return true;
   };
   const step = delta => go(index + delta, delta > 0 ? 'next' : 'prev');
@@ -217,4 +228,5 @@ export function mountHero(ui, drinks) {
   preload(drinks);
   paint(ui, drinks[0], 0);
   playIntro(ui);
+  return { goLive(stage) { live = stage; stage.show(index); } };
 }

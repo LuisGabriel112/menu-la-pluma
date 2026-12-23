@@ -47,7 +47,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* catalog: category cards, not an endless list */
 .catalog{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 60px}
-.menu-title{font-family:"League Gothic";font-weight:400;font-size:clamp(72px,14vw,140px);line-height:.85;text-transform:uppercase;margin:56px 0 8px}
+.catalog::before{content:"";position:absolute;left:0;right:0;margin-top:-10px;height:112px;background:var(--fringe) 50% 0/540px 100% repeat-x;pointer-events:none;z-index:1}
+.menu-title{font-family:"League Gothic";font-weight:400;font-size:clamp(72px,14vw,140px);line-height:.85;text-transform:uppercase;margin:0 0 8px;padding-top:136px}
 .bar{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 0;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .groups{position:relative;display:flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px}
 .groups button{position:relative;z-index:1;border:0;background:none;padding:10px 20px;font-size:16px;font-weight:600;color:var(--muted);border-radius:99px;transition:color .3s}
@@ -58,7 +59,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .search input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:17px;padding:12px 0;color:var(--ink)}
 .grid[hidden]{display:none}
 .grid{display:flex;flex-direction:column;gap:30px;padding-top:24px}
-.row{scroll-margin-top:96px}
+/* the hero has a .row too: undo its flex line here */
+.grid .row{display:block;padding:0;border:0;scroll-margin-top:96px}
 .row-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
 .row-head h3{margin:0;font-family:"League Gothic";font-weight:400;font-size:clamp(34px,5vw,48px);letter-spacing:.02em;text-transform:uppercase;line-height:1}
 .row-count{flex:1;font-size:14px;color:var(--muted)}
@@ -72,6 +74,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card.active{--lift:-4px;box-shadow:0 18px 34px -18px rgba(31,29,24,.35)}
 .card:active{scale:.98}
 .art{position:absolute;inset:0;display:grid;place-items:center}
+.fan{position:absolute;left:-12%;right:-12%;bottom:-7%;aspect-ratio:1;background:var(--fan) 50%/contain no-repeat;transform-origin:50% 62%;transition:transform .8s var(--spring)}
+.card.active .fan{transform:scale(1.09) rotate(3deg)}
 /* photo = tone-colored silhouette (hides what is behind) + the photo multiplied on top of it */
 .photo{position:absolute;inset:22% 5% 4%;z-index:1;translate:calc(var(--tx,0) * 12px) calc(var(--ty,0) * 8px);transition:transform .6s var(--ease),translate .35s var(--ease)}
 .photo img{position:relative;display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
@@ -200,6 +204,7 @@ body.touring{overflow:hidden}
 .roll-host:hover .roll>span,.roll-host.seen .roll>span{translate:0 calc(-100% - .35em)}
 @media (hover:hover){
   .card:is(:hover,:focus-visible) .ghost-word span{translate:0 -.14em}
+  .card:is(:hover,:focus-visible) .fan{transform:scale(1.09) rotate(3deg)}
   .card:is(:hover,:focus-visible) .photo{transform:translateY(6%) scale(.94) rotate(-2deg)}
 }
 /* intro and touch-hold: the letters hide behind the glass */
@@ -214,12 +219,32 @@ body.touring{overflow:hidden}
 
 /* autoplay bar on the active hero tab; its end (JS animationend) moves to the next drink */
 .tab .tab-progress{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
-.tab[aria-current=true] .tab-progress{animation:fill 6s linear forwards}
+.tab[aria-current=true] .tab-progress{animation:fill 8s linear forwards}
 @keyframes fill{to{transform:scaleX(1)}}
 .hero:is(:hover,.pressing,.dragging,.paused) .tab .tab-progress,body:has(dialog[open]) .tab .tab-progress,body:has(#intro) .tab .tab-progress{animation-play-state:paused}
 
-/* "Mi pedido" */
-/* out of the way while the hero (with its own buttons) fills the screen */
+/* feather stage: the canvas takes over the word and the glass, so the hero turns dark */
+.feathers{position:absolute;inset:0;width:100%;height:100%;display:none}
+.live .feathers{display:block}
+.live .hero{--ink:#FBF8F2;--line:rgba(251,248,242,.26);--muted:rgba(251,248,242,.82);color:var(--ink);background:#100f0c}
+.live .hero :is(.word,.glass){visibility:hidden}
+.live .top{color:#FBF8F2;border-color:rgba(251,248,242,.2)}
+.live .help{color:#FBF8F2;background:rgba(251,248,242,.14);border-color:rgba(251,248,242,.3)}
+.live .info{text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.live .hero .cta{background:var(--bg);color:#1F1D18;text-shadow:none}
+.live .arrow:hover{color:#1F1D18}
+.live .tab[aria-current=true] i,.live .tab .tab-progress{background:var(--bg)}
+/* on the landing only the feather and the choice show; the rest arrives as the wings open */
+.live :is(.top,.info,.arrow,.hero .disclaimer){transition:opacity .7s .95s}
+.live:has(#intro:not(.leaving)) :is(.top,.info,.arrow,.hero .disclaimer){opacity:0}
+/* its own layer from the start, so the tap does not build one mid-animation */
+.intro{will-change:opacity}
+.live .intro{background:none}
+.live .intro::after{opacity:0}
+.live .intro-quill{visibility:hidden;height:24svh}
+.live .intro.settled .intro-content{translate:0 1svh}
+.live .intro-btn:not(.primary){background:rgba(16,15,12,.6)}
+.intro-btn[aria-busy=true]{opacity:.7}
 
 /* photo travelling between a card and its sheet */
 .flying{position:fixed;z-index:20;margin:0;transform-origin:0 0;pointer-events:none;object-fit:contain}

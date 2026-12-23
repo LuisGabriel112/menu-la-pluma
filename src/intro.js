@@ -1,12 +1,14 @@
 // Entrance after the NFC tap: a quill draws itself and the brand rises out of a blur, then the
 // guest chooses. "Déjanos tu reseña" opens Google's review form and keeps the choice on screen;
-// "Ver el menú" flashes the featured drinks through a small window that opens like an iris.
+// "Ver el menú" hands over to the feather stage: the floating feather falls and the wings open on
+// the first drink. Without the stage, the drinks flash through a window that opens like an iris.
 // A tap during the opening jumps straight to the choice; reduced motion skips the animation.
 import { lettersIn, drawLine, riseIn, flash, irisOpen, fadeOut, popIn } from './motion.js';
 import { reviewLink } from './menu-logic.js';
 
 const IRIS_ORIGIN = '50% 76%';
 const FLASH_MS = 200;
+const STAGE_WAIT_MS = 4000; // past this, enter without the feathers instead of keeping the guest waiting
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -61,11 +63,27 @@ async function openToMenu(ui, drinks) {
   await fadeOut(ui.overlay, 0.35);
 }
 
-export async function playIntro(ui, drinks, brand) {
+// The curtain turns see-through over the running stage as soon as it is ready.
+function revealStage(ui, live) {
+  live.then(stage => { if (stage && ui.overlay.isConnected) document.body.classList.add('live'); });
+}
+
+async function enterMenu(ui, drinks, live, goLive) {
+  ui.toMenu.setAttribute('aria-busy', 'true');
+  const stage = await Promise.race([live, wait(STAGE_WAIT_MS)]);
+  document.body.classList.toggle('live', Boolean(stage));
+  if (!stage) return drinks.length ? openToMenu(ui, drinks) : undefined;
+  ui.overlay.classList.add('leaving');
+  goLive(stage);
+  return fadeOut(ui.overlay, 0.45);
+}
+
+export async function playIntro(ui, drinks, brand, { live, goLive }) {
+  revealStage(ui, live);
   ui.review.href = reviewLink(brand);
   if (!reducedMotion()) await Promise.race([opening(ui), skipSignal(ui.overlay)]);
   showChoice(ui);
   await waitForMenu(ui);
-  if (drinks.length) await openToMenu(ui, drinks);
+  await enterMenu(ui, drinks, live, goLive);
   ui.overlay.remove();
 }

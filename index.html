@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
 </head>
 <body>
 <div class="intro" id="intro" role="dialog" aria-labelledby="intro-brand">
@@ -29,6 +31,7 @@
 <header class="top"><span class="brand roll-host">La Pluma</span><button class="help" id="tour-open" aria-label="Ver tour guiado">?</button></header>
 
 <section class="hero tucked" aria-label="Bebidas destacadas">
+  <canvas class="feathers" id="feathers" aria-hidden="true"></canvas>
   <div class="stage" id="stage" aria-live="polite">
     <div class="word" id="word"><span class="half" id="h1"></span><span class="half" id="h2"></span></div>
     <div class="glass" id="glass"></div>

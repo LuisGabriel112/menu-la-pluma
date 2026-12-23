@@ -6,6 +6,7 @@ import { playOnView } from './in-view.js';
 import { playIntro } from './intro.js';
 import { withPlace } from './menu-logic.js';
 import { createTour } from './tour.js';
+import { dressMenu } from './card-feathers.js';
 
 const byId = id => document.getElementById(id);
 
@@ -38,19 +39,28 @@ function introUI(glass) {
     content: byId('intro-content'), choice: byId('intro-choice'), toMenu: byId('intro-menu'), review: byId('intro-review') };
 }
 
+// The feather stage needs WebGL and a photo of every drink; anything else keeps the photo hero.
+async function loadStage(ui, drinks) {
+  if (!drinks.length || !drinks.every(d => d.img)) return null;
+  const { startStage } = await import('./live-stage.js');
+  return startStage({ hero: ui.stage.parentElement, info: document.querySelector('.info'), canvas: byId('feathers') }, drinks);
+}
+
 async function start() {
   document.querySelectorAll('.brand, .menu-title').forEach(el => rollText(el));
   const response = await fetch('menu.json');
   if (!response.ok) throw new Error('No se pudo cargar menu.json (' + response.status + ')');
   const menu = await response.json();
   const ui = heroUI();
-  mountHero(ui, menu.featured);
+  const hero = mountHero(ui, menu.featured);
+  const live = loadStage(ui, menu.featured).catch(error => { console.warn('Hero sin plumas:', error); return null; });
   const catalog = mountCatalog(catalogUI(), menu.groups, createSheet(sheetUI()));
   ui.cta.addEventListener('click', () => catalog.openSection(ui.cta.dataset.section, ui.glass.querySelector('img')));
+  dressMenu(document.querySelector('.catalog'), menu.groups);
   playOnView(document.querySelectorAll('.top .roll-host, .info .roll-host, .menu-title'));
   const tour = createTour(tourUI());
   byId('tour-open').addEventListener('click', tour.start);
-  await playIntro(introUI(ui.glass), menu.featured, withPlace(menu.brand, location.search));
+  await playIntro(introUI(ui.glass), menu.featured, withPlace(menu.brand, location.search), { live, goLive: hero.goLive });
   tour.startIfFirstVisit();
 }
 
