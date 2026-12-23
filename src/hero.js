@@ -15,8 +15,13 @@ function letters(text) {
   return [...text].map(c => `<span>${c}</span>`).join('');
 }
 
-function glassMarkup(drink) {
-  return drink.img ? `<img src="${drink.img}" alt="${drink.name}">` : drinkSVG(drink.layers, drink.name);
+// Decoded photos, reused on every swap: a fresh <img> would make the phone decode it again mid-animation.
+const decodedPhotos = new Map();
+
+function showGlass(glass, drink) {
+  const photo = drink.img && decodedPhotos.get(drink.img);
+  if (photo) glass.replaceChildren(photo);
+  else glass.innerHTML = drink.img ? `<img src="${drink.img}" alt="${drink.name}">` : drinkSVG(drink.layers, drink.name);
 }
 
 function staggerLetters(root, dir) {
@@ -25,8 +30,9 @@ function staggerLetters(root, dir) {
   });
 }
 
-function setTheme(drink) {
-  const style = document.documentElement.style;
+// Scoped to the hero: setting these on the root restyled the whole menu in one frame and froze the swap on phones.
+function setTheme(hero, drink) {
+  const style = hero.style;
   style.setProperty('--bg', drink.bg);
   style.setProperty('--accent', drink.accent);
   style.setProperty('--on-accent', drink.on);
@@ -50,14 +56,14 @@ function paint(ui, drink, index) {
   ui.word.style.setProperty('--scale', wordFontScale(drink.word));
   ui.word.style.setProperty('--half', left.length);
   ui.word.setAttribute('aria-label', drink.word);
-  ui.glass.innerHTML = glassMarkup(drink);
+  showGlass(ui.glass, drink);
   rollText(ui.name, drink.name);
   playOnce(ui.name.parentElement);
   ui.tag.textContent = drink.tag;
   ui.desc.textContent = drink.desc;
   ui.price.textContent = formatMXN(drink.price);
   ui.cta.dataset.section = drink.section;
-  setTheme(drink);
+  setTheme(ui.stage.parentElement, drink);
   ui.tabs.querySelectorAll('.tab').forEach((t, k) => t.setAttribute('aria-current', k === index));
 }
 
@@ -181,7 +187,12 @@ function playIntro(ui) {
 
 // Decode every hero photo up front so a swap never shows an empty stage while one loads.
 function preload(drinks) {
-  drinks.filter(d => d.img).forEach(d => { const img = new Image(); img.src = d.img; img.decode().catch(() => {}); });
+  drinks.filter(d => d.img).forEach(d => {
+    const img = new Image();
+    img.alt = d.name;
+    img.src = d.img;
+    img.decode().then(() => decodedPhotos.set(d.img, img), () => {});
+  });
 }
 
 export function mountHero(ui, drinks) {
