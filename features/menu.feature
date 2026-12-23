@@ -51,12 +51,6 @@ Característica: Menú interactivo de La Pluma
     Cuando toco "Ver en el menú"
     Entonces se abre la hoja de "Matcha"
 
-  Escenario: Armar mi pedido
-    Dado que abro la categoría "Calientes"
-    Cuando toco el "+" de "Espresso" dos veces y el de "Americano" una vez
-    Entonces aparece "Mi pedido" con 3 productos y total $123
-    Y la lista se conserva si recargo la página
-
   Escenario: Resaltar la búsqueda
     Dado que escribo "frappe" en la búsqueda
     Entonces "Frappé" aparece resaltado en cada resultado
@@ -76,6 +70,15 @@ Característica: Menú interactivo de La Pluma
     Y la cortina se retira para mostrar la bebida destacada
     Y si toco la pantalla la animación se salta
     Y con movimiento reducido no hay animación de entrada
+
+  Escenario: Elegir entre reseña y menú al entrar
+    Dado que la intro dibuja la pluma y escribe "La Pluma"
+    Entonces aparecen dos opciones: "Ver el menú" y "Déjanos tu reseña"
+    Cuando toco "Ver el menú"
+    Entonces pasan las bebidas destacadas y un círculo se abre hacia el menú
+    Cuando en cambio toco "Déjanos tu reseña"
+    Entonces se abre el formulario de reseña de Google del café en otra pestaña
+    Y si el enlace trae "?place=<Place ID>" se usa ese lugar
 
   Escenario: Tour guiado en la primera visita
     Dado que es mi primera visita

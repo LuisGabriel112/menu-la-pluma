@@ -3,8 +3,8 @@ import { mountCatalog } from './catalog.js';
 import { createSheet } from './sheet.js';
 import { rollText } from './text-roll.js';
 import { playOnView } from './in-view.js';
-import { mountOrder } from './order.js';
 import { playIntro } from './intro.js';
+import { withPlace } from './menu-logic.js';
 import { createTour } from './tour.js';
 
 const byId = id => document.getElementById(id);
@@ -27,13 +27,6 @@ function sheetUI() {
     body: byId('sheet-body'), close: byId('sheet-close') };
 }
 
-function orderUI() {
-  const dialog = byId('order');
-  return { dialog, panel: dialog.querySelector('.panel'), backdrop: dialog.querySelector('.backdrop'),
-    body: byId('order-body'), close: byId('order-close'),
-    pill: byId('order-pill'), pillCount: byId('order-count'), pillTotal: byId('order-total') };
-}
-
 function tourUI() {
   return { root: byId('tour'), spot: byId('tour-spot'), card: byId('tour-card'), count: byId('tour-count'),
     title: byId('tour-title'), text: byId('tour-text'), skip: byId('tour-skip'), back: byId('tour-back'), next: byId('tour-next') };
@@ -41,7 +34,8 @@ function tourUI() {
 
 function introUI(glass) {
   return { overlay: byId('intro'), brand: byId('intro-brand'), quill: byId('intro-quill'), rule: byId('intro-rule'),
-    sub: byId('intro-sub'), reel: byId('intro-reel'), reelImg: byId('intro-reel-img'), glass };
+    sub: byId('intro-sub'), reel: byId('intro-reel'), reelImg: byId('intro-reel-img'), glass,
+    content: byId('intro-content'), choice: byId('intro-choice'), toMenu: byId('intro-menu'), review: byId('intro-review') };
 }
 
 async function start() {
@@ -53,11 +47,10 @@ async function start() {
   mountHero(ui, menu.featured);
   const catalog = mountCatalog(catalogUI(), menu.groups, createSheet(sheetUI()));
   ui.cta.addEventListener('click', () => catalog.openSection(ui.cta.dataset.section, ui.glass.querySelector('img')));
-  mountOrder(orderUI());
   playOnView(document.querySelectorAll('.top .roll-host, .info .roll-host, .menu-title'));
   const tour = createTour(tourUI());
   byId('tour-open').addEventListener('click', tour.start);
-  await playIntro(introUI(ui.glass), menu.featured);
+  await playIntro(introUI(ui.glass), menu.featured, withPlace(menu.brand, location.search));
   tour.startIfFirstVisit();
 }
 

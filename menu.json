@@ -1,7 +1,8 @@
 {
   "brand": {
     "name": "La Pluma",
-    "tagline": "Café · Cocina · Paletas"
+    "tagline": "Café · Cocina · Paletas",
+    "placeId": ""
   },
   "featured": [
     {

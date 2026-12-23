@@ -12,11 +12,18 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true">
+<div class="intro" id="intro" role="dialog" aria-labelledby="intro-brand">
+  <div class="intro-content" id="intro-content">
   <svg class="intro-quill" viewBox="0 0 80 120" fill="none"><path id="intro-quill" d="M66 4C40 22 22 54 18 116M66 4C70 34 58 66 34 90 30 94 24 100 18 116M66 4C46 30 32 62 26 96M44 40 30 46M52 56 34 66M46 74 30 82" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
   <div class="intro-brand" id="intro-brand">La Pluma</div>
   <span class="intro-rule" id="intro-rule"></span>
   <p class="intro-sub" id="intro-sub">Café · Menú</p>
+  <div class="intro-choice" id="intro-choice" hidden>
+    <button class="intro-btn primary" id="intro-menu">Ver el menú</button>
+    <a class="intro-btn" id="intro-review" href="https://www.google.com/maps" target="_blank" rel="noopener"><span aria-hidden="true">★★★★★</span> Déjanos tu reseña</a>
+    <p class="intro-note">Tu opinión nos ayuda a mejorar</p>
+  </div>
+  </div>
   <div class="intro-reel" id="intro-reel"><img id="intro-reel-img" alt=""></div>
 </div>
 <header class="top"><span class="brand roll-host">La Pluma</span><button class="help" id="tour-open" aria-label="Ver tour guiado">?</button></header>
@@ -64,16 +71,6 @@
   </div>
 </dialog>
 
-<button class="order-pill" id="order-pill" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-  Mi pedido <b id="order-count">0</b><span id="order-total">$0</span></button>
-
-<dialog class="sheet" id="order" aria-label="Mi pedido">
-  <div class="backdrop"></div>
-  <div class="panel">
-    <button class="sheet-close" id="order-close" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <div id="order-body"></div>
-  </div>
-</dialog>
 <div class="tour" id="tour" hidden>
   <div class="tour-spot" id="tour-spot"></div>
   <div class="tour-card" id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title">

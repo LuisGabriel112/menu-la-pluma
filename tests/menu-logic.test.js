@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   formatMXN, priceOptions, normalizeText, filterSections, splitWord, wrapIndex, wordFontScale,
-  sectionSummary, staggerDelay, ghostWords, matchRanges, orderKey, addToOrder, changeQty, orderTotals,
-  stepAfter, shouldAutoTour, tooltipSide, railStep,
+  sectionSummary, staggerDelay, ghostWords, matchRanges,
+  stepAfter, shouldAutoTour, tooltipSide, railStep, reviewLink, withPlace,
 } from '../src/menu-logic.js';
 
 test('formatMXN formats whole pesos with thousands separator', () => {
@@ -108,24 +108,6 @@ test('matchRanges returns nothing for an empty or missing query', () => {
   assert.deepEqual(matchRanges('Chai', 'taro'), []);
 });
 
-test('addToOrder starts a line at one and counts repeats', () => {
-  const line = { key: orderKey('chai', 'Chai', 'Fría 16oz'), name: 'Chai', label: 'Fría 16oz', amount: 86 };
-  const once = addToOrder([], line);
-  assert.equal(once[0].qty, 1);
-  assert.equal(addToOrder(once, line)[0].qty, 2);
-  assert.equal(once[0].qty, 1, 'the original order is not changed');
-});
-
-test('changeQty removes a line that reaches zero', () => {
-  const order = [{ key: 'a', amount: 10, qty: 1 }, { key: 'b', amount: 5, qty: 2 }];
-  assert.deepEqual(changeQty(order, 'a', -1).map(l => l.key), ['b']);
-  assert.equal(changeQty(order, 'b', 1)[1].qty, 3);
-});
-
-test('orderTotals adds quantities and money', () => {
-  assert.deepEqual(orderTotals([{ amount: 86, qty: 2 }, { amount: 39, qty: 1 }]), { count: 3, total: 211 });
-  assert.deepEqual(orderTotals([]), { count: 0, total: 0 });
-});
 
 test('stepAfter avanza, retrocede sin bajar de 0 y marca fin', () => {
   assert.equal(stepAfter(0, 1, 5), 1);
@@ -147,4 +129,16 @@ test('tooltipSide pone la tarjeta donde hay más espacio', () => {
 test('railStep avanza casi una pantalla de fila, nunca menos de una tarjeta', () => {
   assert.equal(railStep(1000), 800);
   assert.equal(railStep(100), 160);
+});
+
+test('reviewLink opens Google review form with a Place ID, plain Maps without one', () => {
+  assert.equal(reviewLink({ placeId: 'ChIJ_abc-123' }), 'https://search.google.com/local/writereview?placeid=ChIJ_abc-123');
+  assert.equal(reviewLink({ placeId: '' }), 'https://www.google.com/maps');
+});
+
+test('withPlace takes a valid ?place= and ignores junk', () => {
+  const brand = { name: 'La Pluma', placeId: '' };
+  assert.equal(withPlace(brand, '?place=ChIJN1t_tDeuEmsRUsoyG83frY4').placeId, 'ChIJN1t_tDeuEmsRUsoyG83frY4');
+  assert.equal(withPlace(brand, '?place=<script>').placeId, '');
+  assert.equal(withPlace(brand, '').placeId, '');
 });

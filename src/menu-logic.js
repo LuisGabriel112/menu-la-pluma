@@ -84,24 +84,6 @@ export function matchRanges(text, rawQuery) {
   return ranges;
 }
 
-// "Mi pedido": a list of lines { key, name, label, amount, qty }. Pure, so every change returns a new list.
-export function orderKey(section, name, label) {
-  return [section, name, label].join('|');
-}
-
-export function addToOrder(order, line) {
-  const found = order.find(l => l.key === line.key);
-  if (found) return order.map(l => l.key === line.key ? { ...l, qty: l.qty + 1 } : l);
-  return [...order, { ...line, qty: 1 }];
-}
-
-export function changeQty(order, key, delta) {
-  return order.map(l => l.key === key ? { ...l, qty: l.qty + delta } : l).filter(l => l.qty > 0);
-}
-
-export function orderTotals(order) {
-  return order.reduce((t, l) => ({ count: t.count + l.qty, total: t.total + l.qty * l.amount }), { count: 0, total: 0 });
-}
 
 // Tour: returns the next step index, or -1 once the user moves past the last step.
 export function stepAfter(index, direction, total) {
@@ -121,4 +103,19 @@ export function tooltipSide(rect, viewportHeight) {
 const MIN_RAIL_STEP = 160;
 export function railStep(visibleWidth) {
   return Math.max(MIN_RAIL_STEP, Math.round(visibleWidth * 0.8));
+}
+
+// Google's own review form needs the Place ID; without one, open plain Maps instead of guessing a location by name.
+export function reviewLink({ placeId }) {
+  return placeId
+    ? `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`
+    : 'https://www.google.com/maps';
+}
+
+const PLACE_ID = /^[\w-]{20,}$/;
+
+// One site can serve several NFC cards: "?place=<Place ID>" in the card link picks whose reviews open.
+export function withPlace(brand, search) {
+  const placeId = new URLSearchParams(search).get('place') ?? '';
+  return PLACE_ID.test(placeId) ? { ...brand, placeId } : brand;
 }
